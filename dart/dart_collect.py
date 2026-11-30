@@ -12,7 +12,7 @@ DART OpenAPI 재무·지분 자료 수집 (FnDataguide 대체)
   dart_company.csv : 종목코드, 회사명, 시장구분, 업종코드(KSIC), 결산월
 호출 수: 약 800개사 기준 1만 건 내외(일일 한도 약 2만 건), 소요 시간 약 1시간
 """
-import io, sys, time, zipfile
+import io, os, sys, time, zipfile
 import xml.etree.ElementTree as ET
 import requests
 import pandas as pd
@@ -29,11 +29,13 @@ def get(url, params):
             r = requests.get(url, params=params, timeout=30)
             j = r.json()
             if j.get("status") == "020":           # 요청 제한 초과
-                print("요청 한도 초과: 내일 이어서 실행하세요"); sys.exit()
+                print("요청 한도 초과: 내일 이어서 실행하세요"); sys.exit(2)
+            if j.get("status") in ("010", "011", "012", "901"):   # 인증키 오류
+                print("인증키 오류:", j.get("message")); sys.exit(2)
             return j
         except Exception as e:
             print("재시도:", e); time.sleep(2)
-    return {}
+    raise RuntimeError("3회 재시도 실패: " + url)
 
 def num(x):
     try:
@@ -52,13 +54,17 @@ print(f"종목 {len(tickers)}개 중 고유번호 확인 {len(corp)}개")
 inv = {v: k for k, v in corp.items()}
 
 # ---------------------------------------------------------------- 1. 기업개황
-rows = []
-for t, c in corp.items():
-    j = get(f"{BASE}/company.json", {"crtfc_key": KEY, "corp_code": c})
-    rows.append({"stock_code": t, "corp_name": j.get("corp_name"), "corp_cls": j.get("corp_cls"),
-                 "induty_code": j.get("induty_code"), "acc_mt": j.get("acc_mt")})
-    time.sleep(SLEEP)
-pd.DataFrame(rows).to_csv("dart_company.csv", index=False, encoding="utf-8-sig")
+if os.path.exists("dart_company.csv"):
+    rows = pd.read_csv("dart_company.csv", dtype=str).to_dict("records")
+    print("기업개황: 기존 파일 사용")
+else:
+    rows = []
+    for t, c in corp.items():
+        j = get(f"{BASE}/company.json", {"crtfc_key": KEY, "corp_code": c})
+        rows.append({"stock_code": t, "corp_name": j.get("corp_name"), "corp_cls": j.get("corp_cls"),
+                     "induty_code": j.get("induty_code"), "acc_mt": j.get("acc_mt")})
+        time.sleep(SLEEP)
+    pd.DataFrame(rows).to_csv("dart_company.csv", index=False, encoding="utf-8-sig")
 # 유가증권시장(corp_cls = Y) 기업만 남겨 이후 조회 횟수를 줄임
 kospi = {r["stock_code"] for r in rows if r["corp_cls"] == "Y"}
 corp = {t: c for t, c in corp.items() if t in kospi}
@@ -66,36 +72,44 @@ inv = {v: k for k, v in corp.items()}
 print(f"기업개황 완료: 유가증권시장 {len(corp)}개사만 이후 단계 진행")
 
 # ---------------------------------------------------------------- 2. 다중회사 주요계정
-ACC = {"자산총계": "assets", "부채총계": "debt", "자본총계": "equity", "매출액": "sales", "당기순이익": "net_income"}
-fin = []
-codes = list(corp.values())
-for y in YEARS:
-    for i in range(0, len(codes), 100):
-        j = get(f"{BASE}/fnlttMultiAcnt.json", {"crtfc_key": KEY, "corp_code": ",".join(codes[i:i + 100]),
-                                                 "bsns_year": str(y), "reprt_code": REPORT})
-        for r in j.get("list", []):
-            name = r.get("account_nm", "").replace(" ", "")
-            key = next((v for k, v in ACC.items() if name.startswith(k)), None)
-            if key is None:
-                continue
-            t = r.get("stock_code") or inv.get(r.get("corp_code"))
-            fin.append({"stock_code": t, "year": y, "fs_div": r.get("fs_div"), "item": key,
-                        "value": num(r.get("thstrm_amount"))})
-            if y == 2015 and key == "sales":           # 2015년 보고서의 전기 금액 = 2014년 매출액
-                fin.append({"stock_code": t, "year": 2014, "fs_div": r.get("fs_div"), "item": key,
-                            "value": num(r.get("frmtrm_amount"))})
-        time.sleep(SLEEP)
-    print(f"{y}년 재무 완료")
-f = pd.DataFrame(fin).dropna(subset=["stock_code"])
-f["cfs"] = (f["fs_div"] == "CFS").astype(int)            # 연결 우선, 없으면 별도
-f = f.sort_values("cfs", ascending=False).drop_duplicates(["stock_code", "year", "item"])
-wide = f.pivot_table(index=["stock_code", "year"], columns="item", values="value", aggfunc="first").reset_index()
-wide = wide.merge(f.groupby(["stock_code", "year"])["fs_div"].first().reset_index(), on=["stock_code", "year"])
-wide.to_csv("dart_fin.csv", index=False, encoding="utf-8-sig")
+if os.path.exists("dart_fin.csv"):
+    print("재무: 기존 파일 사용")
+else:
+    ACC = {"자산총계": "assets", "부채총계": "debt", "자본총계": "equity", "매출액": "sales", "당기순이익": "net_income"}
+    fin = []
+    codes = list(corp.values())
+    for y in YEARS:
+        for i in range(0, len(codes), 100):
+            j = get(f"{BASE}/fnlttMultiAcnt.json", {"crtfc_key": KEY, "corp_code": ",".join(codes[i:i + 100]),
+                                                     "bsns_year": str(y), "reprt_code": REPORT})
+            for r in j.get("list", []):
+                name = r.get("account_nm", "").replace(" ", "")
+                key = next((v for k, v in ACC.items() if name.startswith(k)), None)
+                if key is None:
+                    continue
+                t = r.get("stock_code") or inv.get(r.get("corp_code"))
+                fin.append({"stock_code": t, "year": y, "fs_div": r.get("fs_div"), "item": key,
+                            "value": num(r.get("thstrm_amount"))})
+                if y == 2015 and key == "sales":           # 2015년 보고서의 전기 금액 = 2014년 매출액
+                    fin.append({"stock_code": t, "year": 2014, "fs_div": r.get("fs_div"), "item": key,
+                                "value": num(r.get("frmtrm_amount"))})
+            time.sleep(SLEEP)
+        print(f"{y}년 재무 완료")
+    f = pd.DataFrame(fin).dropna(subset=["stock_code"])
+    f["cfs"] = (f["fs_div"] == "CFS").astype(int)            # 연결 우선, 없으면 별도
+    f = f.sort_values("cfs", ascending=False).drop_duplicates(["stock_code", "year", "item"])
+    wide = f.pivot_table(index=["stock_code", "year"], columns="item", values="value", aggfunc="first").reset_index()
+    wide = wide.merge(f.groupby(["stock_code", "year"])["fs_div"].first().reset_index(), on=["stock_code", "year"])
+    wide.to_csv("dart_fin.csv", index=False, encoding="utf-8-sig")
 
 # ---------------------------------------------------------------- 3. 최대주주 및 특수관계인 지분율
-maj = []
+OUT = "dart_major.csv"
+done = set(pd.read_csv(OUT, dtype=str)["stock_code"]) if os.path.exists(OUT) else set()
+print(f"지분율: 기존 {len(done)}개사 건너뜀, 남은 {len(set(corp) - done)}개사")
 for t, c in corp.items():
+    if t in done:
+        continue
+    maj = []
     for y in YEARS:
         j = get(f"{BASE}/hyslrSttus.json", {"crtfc_key": KEY, "corp_code": c, "bsns_year": str(y), "reprt_code": REPORT})
         lst = [r for r in j.get("list", []) if "보통" in str(r.get("stock_knd", ""))] or j.get("list", [])
@@ -104,6 +118,7 @@ for t, c in corp.items():
             sum(filter(None, (num(r.get("trmend_posesn_stock_qota_rt")) for r in lst))) or None
         maj.append({"stock_code": t, "year": y, "major_share": share})
         time.sleep(SLEEP)
-    print("지분율:", t)
-pd.DataFrame(maj).to_csv("dart_major.csv", index=False, encoding="utf-8-sig")
+    # 한 기업의 전 연도를 받은 뒤 한 번에 기록 → 중단돼도 기업 단위로 온전함
+    pd.DataFrame(maj).to_csv(OUT, mode="a", header=not os.path.exists(OUT), index=False, encoding="utf-8-sig")
+    print("지분율:", t, flush=True)
 print("전체 완료")
