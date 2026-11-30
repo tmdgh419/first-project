@@ -22,11 +22,13 @@ BASE = "https://opendart.fss.or.kr/api"
 YEARS = range(2015, 2026)          # 다중회사 주요계정은 2015년부터 제공
 REPORT = "11011"                    # 사업보고서
 SLEEP = 0.15
+TIMEOUT = 180                       # 다중회사 조회는 100개사 기준 응답에 70초 이상 걸림
+BATCH = 20                          # 다중회사 조회 1회당 회사 수
 
 def get(url, params):
     for _ in range(3):
         try:
-            r = requests.get(url, params=params, timeout=30)
+            r = requests.get(url, params=params, timeout=TIMEOUT)
             j = r.json()
             if j.get("status") == "020":           # 요청 제한 초과
                 print("요청 한도 초과: 내일 이어서 실행하세요"); sys.exit(2)
@@ -76,12 +78,17 @@ if os.path.exists("dart_fin.csv"):
     print("재무: 기존 파일 사용")
 else:
     ACC = {"자산총계": "assets", "부채총계": "debt", "자본총계": "equity", "매출액": "sales", "당기순이익": "net_income"}
-    fin = []
+    RAW, DONE = "dart_fin_raw.csv", "dart_fin_done.txt"     # 배치 단위 중간 저장·완료 기록
+    done = set(open(DONE).read().split()) if os.path.exists(DONE) else set()
     codes = list(corp.values())
     for y in YEARS:
-        for i in range(0, len(codes), 100):
-            j = get(f"{BASE}/fnlttMultiAcnt.json", {"crtfc_key": KEY, "corp_code": ",".join(codes[i:i + 100]),
+        for i in range(0, len(codes), BATCH):
+            tag = f"{y}:{i}"
+            if tag in done:
+                continue
+            j = get(f"{BASE}/fnlttMultiAcnt.json", {"crtfc_key": KEY, "corp_code": ",".join(codes[i:i + BATCH]),
                                                      "bsns_year": str(y), "reprt_code": REPORT})
+            fin = []
             for r in j.get("list", []):
                 name = r.get("account_nm", "").replace(" ", "")
                 key = next((v for k, v in ACC.items() if name.startswith(k)), None)
@@ -93,8 +100,13 @@ else:
                 if y == 2015 and key == "sales":           # 2015년 보고서의 전기 금액 = 2014년 매출액
                     fin.append({"stock_code": t, "year": 2014, "fs_div": r.get("fs_div"), "item": key,
                                 "value": num(r.get("frmtrm_amount"))})
+            if fin:
+                pd.DataFrame(fin).to_csv(RAW, mode="a", header=not os.path.exists(RAW), index=False, encoding="utf-8-sig")
+            with open(DONE, "a") as fh:
+                fh.write(tag + "\n")
             time.sleep(SLEEP)
-        print(f"{y}년 재무 완료")
+        print(f"{y}년 재무 완료", flush=True)
+    fin = pd.read_csv(RAW, dtype={"stock_code": str}).drop_duplicates().to_dict("records")
     f = pd.DataFrame(fin).dropna(subset=["stock_code"])
     f["cfs"] = (f["fs_div"] == "CFS").astype(int)            # 연결 우선, 없으면 별도
     f = f.sort_values("cfs", ascending=False).drop_duplicates(["stock_code", "year", "item"])
