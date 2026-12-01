@@ -124,9 +124,12 @@ for t, c in corp.items():
     maj = []
     for y in YEARS:
         j = get(f"{BASE}/hyslrSttus.json", {"crtfc_key": KEY, "corp_code": c, "bsns_year": str(y), "reprt_code": REPORT})
-        lst = [r for r in j.get("list", []) if "보통" in str(r.get("stock_knd", ""))] or j.get("list", [])
-        total = [r for r in lst if str(r.get("nm", "")).strip() in ("계", "합계")]
-        share = num(total[0].get("trmend_posesn_stock_qota_rt")) if total else \
+        raw = j.get("list", [])
+        lst = [r for r in raw if str(r.get("stock_knd", "")).strip() == "보통주"] or \
+            [r for r in raw if "보통" in str(r.get("stock_knd", ""))] or raw     # '보통주 외' 행 배제
+        total = [num(r.get("trmend_posesn_stock_qota_rt")) for r in lst if str(r.get("nm", "")).strip() in ("계", "합계")]
+        total = [v for v in total if v is not None]                              # 값이 '-'인 합계 행 배제
+        share = total[0] if total else \
             sum(filter(None, (num(r.get("trmend_posesn_stock_qota_rt")) for r in lst))) or None
         maj.append({"stock_code": t, "year": y, "major_share": share})
         time.sleep(SLEEP)
