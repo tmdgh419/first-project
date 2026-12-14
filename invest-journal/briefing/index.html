@@ -1,0 +1,309 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.bf{display:flex;flex-direction:column;gap:var(--cds-gap-lg);font-variant-numeric:tabular-nums}
+.bf h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.bf h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-sm)}
+.bf-sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.bf-lead{font-size:var(--cds-font-size-heading);line-height:1.5;margin:0}
+.bf-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.bf-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md)}
+.bf-tile .v{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-title);margin-top:var(--cds-gap-xs)}
+.bf-tile .l{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.bf-pos{color:var(--color-bad)} .bf-neg{color:#2f6fd6}
+.bf-list{margin:0;padding-left:1.2em;line-height:1.7}
+.bf-twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--cds-gap-md)}
+.bf-chart{position:relative;min-height:260px}
+.bf-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 8px;font-size:var(--cds-font-size-caption);white-space:nowrap}
+.bf-tw{overflow-x:auto}
+.bf table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption)}
+.bf th,.bf td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);text-align:left;vertical-align:top}
+.bf th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);white-space:nowrap}
+.bf td.n,.bf th.n{text-align:right;white-space:nowrap}
+.bf-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--cds-gap-md)}
+.bf-ic h3{margin:0 0 4px;font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
+.bf-ic .tag{display:inline-block;font-size:var(--cds-font-size-caption);border:1px solid var(--color-border-line);border-radius:999px;padding:0 8px;margin-left:6px;color:var(--color-fg-muted)}
+.bf-ic p{margin:6px 0;white-space:pre-line;line-height:1.55;font-size:var(--cds-font-size-caption)}
+.bf-ic .k{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.bf-act li{margin-bottom:6px}
+.bf details summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+</style>
+
+<div class="bf" data-read lang="ko">
+  <header id="top">
+    <h1>보유종목 장마감 브리핑</h1>
+    <div class="bf-sub"><span data-draw="asof" data-source="meta" data-field="value" data-where="key=기준일">—</span> · KRX 종가 기준 · 비교 기준: 통합명세부 종가(전 거래일)</div>
+  </header>
+
+  <p class="bf-lead" id="headline" data-draw="headline" data-source="summary" data-field="text" data-row="0">—</p>
+
+  <section class="bf-tiles" id="tiles">
+    <div class="bf-card bf-tile" id="tile-pnl" data-embeddable><div class="l">펀드 국내주식 일손익</div><div class="v" data-draw="pnl" data-source="fund_total" data-field="일손익_만원" data-row="0">—</div><div class="l" data-draw="pnlpct" data-source="fund_total" data-field="일수익률" data-row="0">—</div></div>
+    <div class="bf-card bf-tile" id="tile-breadth"><div class="l">상승 / 하락 종목</div><div class="v"><span data-draw="up" data-source="fund_total" data-field="상승" data-row="0">—</span> / <span data-draw="down" data-source="fund_total" data-field="하락" data-row="0">—</span></div><div class="l">보유 <span data-draw="cnt" data-source="fund_total" data-field="종목수" data-row="0">—</span>종목</div></div>
+    <div class="bf-card bf-tile" id="tile-issue"><div class="l">일지 기록 종목</div><div class="v" data-draw="nissue" data-source="fund_total" data-field="이슈" data-row="0">—</div><div class="l">급등락·공시·리포트 기준</div></div>
+    <div class="bf-card bf-tile" id="tile-index"><div class="l">코스피 / 코스닥</div><div class="v" style="font-size:var(--cds-font-size-heading)" data-draw="idx" data-source="meta" data-field="value" data-where="key=지수">—</div><div class="l" data-draw="flow" data-source="meta" data-field="value" data-where="key=수급">—</div></div>
+  </section>
+
+  <section class="bf-card" id="summary-lines">
+    <h2>오늘의 요약</h2>
+    <ol class="bf-list" data-draw="lines" data-source="summary"></ol>
+  </section>
+
+  <section class="bf-card" id="contrib" data-embeddable>
+    <h2>펀드 손익 기여도 (상위·하위 5종목, 만원)</h2>
+    <div class="bf-sub">수량(통합명세부 전 펀드 합산) × (오늘 종가 − 명세부 종가)</div>
+    <div class="bf-chart" data-draw="contrib" data-source="holdings"></div>
+  </section>
+
+  <section class="bf-card" id="issues">
+    <h2>일지 기록 종목</h2>
+    <div class="bf-tw">
+      <table data-source="issues" data-row-key="종목명">
+        <thead><tr><th data-field="종목명">종목</th><th class="n" data-field="종가">종가</th><th class="n" data-field="등락률">등락</th><th class="n" data-field="평단대비">평단대비</th><th class="n" data-field="일손익_만원">기여(만원)</th><th data-field="원인">원인</th><th data-field="판단">판단</th></tr></thead>
+        <tbody data-draw="issuerows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="comments">
+    <h2>종목 코멘트</h2>
+    <div class="bf-cards" data-draw="cards" data-source="issues"></div>
+  </section>
+
+  <section class="bf-twocol">
+    <div class="bf-card" id="actions">
+      <h2>대응 방안</h2>
+      <ul class="bf-list bf-act" data-draw="actions" data-source="actions"></ul>
+    </div>
+    <div class="bf-card" id="schedule">
+      <h2>다가오는 일정</h2>
+      <div class="bf-tw">
+        <table data-source="schedule" data-row-key="일정">
+          <thead><tr><th data-field="날짜">날짜</th><th data-field="D">D-day</th><th data-field="종목">종목</th><th data-field="일정">일정</th></tr></thead>
+          <tbody data-draw="sched"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="bf-card" id="market">
+    <h2>시장</h2>
+    <ul class="bf-list" data-draw="market" data-source="market"></ul>
+  </section>
+
+  <details class="bf-card" id="all">
+    <summary>전 종목 점검표 (이슈 없음 포함)</summary>
+    <div class="bf-tw">
+      <table data-source="holdings" data-row-key="종목명">
+        <thead><tr><th data-field="종목명">종목</th><th class="n" data-field="종가">종가</th><th class="n" data-field="등락률">등락</th><th class="n" data-field="평단대비">평단대비</th><th class="n" data-field="비중">비중</th><th class="n" data-field="일손익_만원">기여(만원)</th><th data-field="메모">메모</th></tr></thead>
+        <tbody data-draw="allrows"></tbody>
+      </table>
+    </div>
+  </details>
+</div>
+
+<script>
+window.bfFmt = {
+  won: d3.format(','),
+  pct: (v) => (v == null || v === '' ? '—' : (v > 0 ? '+' : '') + d3.format('.2f')(v) + '%'),
+  pct1: (v) => (v == null || v === '' ? '—' : (v > 0 ? '+' : '') + d3.format('.1f')(v) + '%'),
+  man: (v) => (v == null || v === '' ? '—' : (v > 0 ? '+' : '') + d3.format(',.0f')(v)),
+  cls: (v) => (v > 0 ? 'bf-pos' : v < 0 ? 'bf-neg' : ''),
+};
+dash.calc('fund_total', {
+  title: '펀드 합계',
+  description: '보유 전 종목의 일손익 합계, 상승·하락 종목 수, 일지 기록 종목 수',
+  inputs: ['holdings'],
+  fn: (holdings) => {
+    const n = (v) => (v == null || v === '' ? 0 : +v);
+    const pnl = d3.sum(holdings, (r) => n(r['일손익_만원']));
+    const prev = d3.sum(holdings, (r) => n(r['전일평가_만원']));
+    return [{
+      '일손익_만원': Math.round(pnl),
+      '일수익률': prev ? Math.round((pnl / prev) * 10000) / 100 : null,
+      '상승': holdings.filter((r) => n(r['명세부대비']) > 0).length,
+      '하락': holdings.filter((r) => n(r['명세부대비']) < 0).length,
+      '종목수': holdings.length,
+      '이슈': holdings.filter((r) => r['이슈'] === 'Y').length,
+    }];
+  },
+});
+</script>
+
+<script>
+(function () {
+  const F = window.bfFmt;
+  const one = (id, field, fmt, el, colorBy) => {
+    const d = dash.data(id);
+    if (d.status !== 'ok' || !d.data.length) { el.textContent = '—'; return; }
+    const v = d.data[0][field];
+    el.textContent = fmt ? fmt(v) : v;
+    if (colorBy) el.className = F.cls(+v);
+  };
+  const metaVal = (key, el) => {
+    const d = dash.data('meta');
+    const r = d.status === 'ok' ? d.data.find((x) => x.key === key) : null;
+    el.textContent = r ? r.value : '—';
+  };
+  dash.draw('asof', (el) => metaVal('기준일', el));
+  dash.draw('idx', (el) => metaVal('지수', el));
+  dash.draw('flow', (el) => metaVal('수급', el));
+  dash.draw('headline', (el) => {
+    const d = dash.data('summary');
+    el.textContent = d.status === 'ok' && d.data.length ? d.data[0].text : '—';
+  });
+  dash.draw('pnl', (el) => one('fund_total', '일손익_만원', (v) => F.man(v) + '만원', el, true));
+  dash.draw('pnlpct', (el) => one('fund_total', '일수익률', (v) => '전일 평가액 대비 ' + F.pct(v), el));
+  dash.draw('up', (el) => one('fund_total', '상승', null, el));
+  dash.draw('down', (el) => one('fund_total', '하락', null, el));
+  dash.draw('cnt', (el) => one('fund_total', '종목수', null, el));
+  dash.draw('nissue', (el) => one('fund_total', '이슈', null, el));
+
+  dash.draw('lines', (el) => {
+    const d = dash.data('summary');
+    el.replaceChildren();
+    if (d.status !== 'ok') return;
+    d.data.slice(1).forEach((r, i) => {
+      const li = document.createElement('li');
+      li.textContent = r.text;
+      li.setAttribute('data-source', 'summary'); li.setAttribute('data-field', 'text'); li.setAttribute('data-row', String(i + 1));
+      el.appendChild(li);
+    });
+  });
+
+  dash.draw('market', (el) => {
+    const d = dash.data('market');
+    el.replaceChildren();
+    if (d.status !== 'ok') return;
+    d.data.forEach((r, i) => {
+      const li = document.createElement('li');
+      li.textContent = r.text;
+      li.setAttribute('data-source', 'market'); li.setAttribute('data-field', 'text'); li.setAttribute('data-row', String(i));
+      el.appendChild(li);
+    });
+  });
+
+  dash.draw('actions', (el) => {
+    const d = dash.data('actions');
+    el.replaceChildren();
+    if (d.status !== 'ok') return;
+    d.data.forEach((r, i) => {
+      const li = document.createElement('li');
+      const b = document.createElement('b'); b.textContent = r['구분'] + ' · ' + r['종목'] + ': ';
+      li.append(b, document.createTextNode(r['내용']));
+      li.setAttribute('data-source', 'actions'); li.setAttribute('data-row', String(i)); li.setAttribute('data-field', '내용');
+      el.appendChild(li);
+    });
+  });
+
+  const td = (text, cls) => { const c = document.createElement('td'); c.textContent = text; if (cls) c.className = cls; return c; };
+
+  dash.draw('issuerows', (tb) => {
+    const d = dash.data('issues');
+    tb.replaceChildren();
+    if (d.status === 'error') { const tr = tb.insertRow(); const c = td('불러오지 못했다.'); c.colSpan = 7; tr.append(c); return; }
+    if (d.status !== 'ok') return;
+    d.data.forEach((r) => {
+      const tr = document.createElement('tr');
+      const ch = td(F.pct(+r['등락률']), 'n ' + F.cls(+r['등락률']));
+      tr.append(td(r['종목명']), td(F.won(+r['종가']), 'n'), ch, td(F.pct1(+r['평단대비']), 'n ' + F.cls(+r['평단대비'])),
+        td(F.man(+r['일손익_만원']), 'n ' + F.cls(+r['일손익_만원'])), td(r['원인']), td(r['판단']));
+      tb.appendChild(tr);
+    });
+  });
+
+  dash.draw('allrows', (tb) => {
+    const d = dash.data('holdings');
+    tb.replaceChildren();
+    if (d.status === 'error') { const tr = tb.insertRow(); const c = td('불러오지 못했다.'); c.colSpan = 7; tr.append(c); return; }
+    if (d.status !== 'ok') return;
+    d.data.slice().sort((a, b) => Math.abs(+b['일손익_만원']) - Math.abs(+a['일손익_만원'])).forEach((r) => {
+      const tr = document.createElement('tr');
+      tr.append(td(r['종목명']), td(r['종가'] === '' || r['종가'] == null ? '—' : F.won(+r['종가']), 'n'), td(F.pct(r['등락률'] === '' ? null : +r['등락률']), 'n ' + F.cls(+r['등락률'])),
+        td(F.pct1(r['평단대비'] === '' ? null : +r['평단대비']), 'n ' + F.cls(+r['평단대비'])), td(d3.format('.1f')(+r['비중']) + '%', 'n'),
+        td(F.man(+r['일손익_만원']), 'n ' + F.cls(+r['일손익_만원'])), td(r['메모'] || ''));
+      tb.appendChild(tr);
+    });
+  });
+
+  dash.draw('sched', (tb) => {
+    const d = dash.data('schedule');
+    tb.replaceChildren();
+    if (d.status !== 'ok') return;
+    d.data.forEach((r) => {
+      const tr = document.createElement('tr');
+      tr.append(td(r['날짜']), td(r['D']), td(r['종목']), td(r['일정']));
+      tb.appendChild(tr);
+    });
+  });
+
+  dash.draw('cards', (box) => {
+    const d = dash.data('issues');
+    box.replaceChildren();
+    if (d.status !== 'ok') { box.textContent = d.status === 'error' ? '불러오지 못했다.' : '—'; return; }
+    d.data.forEach((r) => {
+      const c = document.createElement('article');
+      c.className = 'bf-card bf-ic';
+      c.id = 'card-' + String(r['코드']).replace(/[^A-Za-z0-9_-]/g, '');
+      const h = document.createElement('h3');
+      h.textContent = r['종목명'] + ' ' + F.won(+r['종가']) + '원 (' + F.pct(+r['등락률']) + ')';
+      const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = r['행동구분'];
+      h.appendChild(tag);
+      c.appendChild(h);
+      [['한줄', r.R], ['B·M·P', r.S], ['트리거', r.T]].forEach(([k, v]) => {
+        if (!v) return;
+        const p = document.createElement('p');
+        const s = document.createElement('span'); s.className = 'k'; s.textContent = k + '  ';
+        p.append(s, document.createTextNode(v));
+        c.appendChild(p);
+      });
+      box.appendChild(c);
+    });
+  });
+
+  dash.draw('contrib', {
+    mount: (el) => {
+      const tip = document.createElement('div'); tip.className = 'bf-tip'; tip.hidden = true;
+      el.appendChild(tip);
+      return { tip };
+    },
+    update: (el, made) => {
+      el.querySelectorAll('svg, .bf-msg').forEach((n) => n.remove());
+      const d = dash.data('holdings');
+      if (d.status !== 'ok') { const m = document.createElement('div'); m.className = 'bf-msg'; m.textContent = d.status === 'error' ? '불러오지 못했다.' : '—'; el.appendChild(m); return; }
+      const rows = d.data.map((r) => ({ name: r['종목명'], v: +r['일손익_만원'] || 0, pct: +r['명세부대비'] }));
+      const sorted = rows.slice().sort((a, b) => b.v - a.v);
+      const pick = sorted.slice(0, 5).concat(sorted.slice(-5).filter((r) => !sorted.slice(0, 5).includes(r)));
+      const W = el.clientWidth || 600, rowH = 26, top = 6, H = pick.length * rowH + top + 22;
+      const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+        .attr('aria-label', '종목별 펀드 손익 기여도 상위·하위 5종목 막대그래프');
+      const measure = svg.append('text').style('font-size', '12px');
+      const labW = d3.max(pick, (r) => { measure.text(r.name); return measure.node().getComputedTextLength(); }) + 10;
+      measure.text(F.man(d3.max(pick, (r) => Math.abs(r.v))) + '0');
+      const valW = measure.node().getComputedTextLength() + 8;
+      measure.remove();
+      const ext = d3.max(pick, (r) => Math.abs(r.v)) || 1;
+      const x = d3.scaleLinear().domain([-ext, ext]).range([labW + valW, W - valW]);
+      const g = svg.append('g');
+      pick.forEach((r, i) => {
+        const y = top + i * rowH;
+        g.append('text').attr('x', labW - 6).attr('y', y + rowH / 2 + 4).attr('text-anchor', 'end').style('font-size', '12px').style('fill', 'var(--color-fg)').text(r.name);
+        const x0 = x(Math.min(0, r.v)), w = Math.abs(x(r.v) - x(0));
+        g.append('rect').attr('x', x0).attr('y', y + 5).attr('width', Math.max(1, w)).attr('height', rowH - 10).attr('rx', 2)
+          .style('fill', r.v >= 0 ? 'var(--color-bad)' : '#2f6fd6')
+          .on('pointermove', (ev) => {
+            made.tip.hidden = false;
+            made.tip.textContent = r.name + ' ' + F.man(r.v) + '만원 (' + F.pct(r.pct * 100) + ')';
+            const b = el.getBoundingClientRect();
+            made.tip.style.left = Math.min(ev.clientX - b.left + 10, W - 180) + 'px';
+            made.tip.style.top = (ev.clientY - b.top - 30) + 'px';
+          })
+          .on('pointerleave', () => { made.tip.hidden = true; });
+        g.append('text').attr('x', r.v >= 0 ? x(r.v) + 4 : x(r.v) - 4).attr('y', y + rowH / 2 + 4)
+          .attr('text-anchor', r.v >= 0 ? 'start' : 'end').style('font-size', '12px').style('fill', 'var(--cds-text-secondary)').text(F.man(r.v));
+      });
+      g.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 0).attr('y2', H - 16).style('stroke', 'var(--cds-chart-axis)');
+    },
+  });
+})();
+</script>

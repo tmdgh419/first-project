@@ -161,9 +161,15 @@ def load_prices(date):
 # ---------------------------------------------------------------- DART
 def dart(path, timeout=30, **params):
     params["crtfc_key"] = DART_KEY
-    r = requests.get(f"https://opendart.fss.or.kr/api/{path}", params=params, timeout=timeout)
-    r.raise_for_status()
-    return r
+    for i in range(4):  # DART 서버가 간헐적으로 연결을 끊는다(Connection reset)
+        try:
+            r = requests.get(f"https://opendart.fss.or.kr/api/{path}", params=params, timeout=timeout)
+            r.raise_for_status()
+            return r
+        except requests.exceptions.RequestException:
+            if i == 3:
+                raise
+            time.sleep(2 * (i + 1))
 
 
 def corp_codes():
