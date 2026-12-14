@@ -16,3 +16,4 @@ CLAUDE.md
 journal_*.xlsx
 briefing/db/
 briefing/urls*.json
+brief_email_preview_*
