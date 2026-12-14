@@ -8,10 +8,13 @@ Outlook·Gmail 호환: table 레이아웃, 인라인 스타일만 사용.
 import argparse
 import html
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-UP, DN, MUTE, LINE, HEAD = "#d23c3c", "#2f6fd6", "#6b7280", "#e5e7eb", "#f3f4f6"
+UP, DN, MUTE, LINE, HEAD = "#d23c3c", "#2f6fd6", "#6b7280", "#c8ccd2", "#eef0f3"
+BD = f"border:1px solid {LINE};"
+LH = "line-height:20px;mso-line-height-rule:exactly;"
 FONT = "font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"
 
 
@@ -38,13 +41,13 @@ def load(d, name):
 
 def th(cells, aligns):
     return "<tr>" + "".join(
-        f'<th style="background:{HEAD};padding:6px 8px;border-bottom:1px solid {LINE};'
+        f'<th style="background:{HEAD};padding:6px 8px;{BD}'
         f'font-size:12px;color:#374151;text-align:{a};white-space:nowrap">{e(c)}</th>'
         for c, a in zip(cells, aligns)) + "</tr>"
 
 
 def td(v, align="left", color=None, bold=False, nowrap=True):
-    st = f"padding:6px 8px;border-bottom:1px solid {LINE};font-size:13px;text-align:{align};"
+    st = f"padding:6px 8px;{BD}{LH}font-size:13px;text-align:{align};vertical-align:top;"
     if color:
         st += f"color:{color};"
     if bold:
@@ -56,7 +59,7 @@ def td(v, align="left", color=None, bold=False, nowrap=True):
 
 def table(rows_html):
     return (f'<table cellpadding="0" cellspacing="0" width="100%" '
-            f'style="border-collapse:collapse;border:1px solid {LINE};{FONT}">{rows_html}</table>')
+            f'border="1" bordercolor="{LINE}" style="border-collapse:collapse;{BD}{FONT}">{rows_html}</table>')
 
 
 def h2(t):
@@ -120,18 +123,51 @@ def build(d, page, xlsx):
             + td(f"{e(b['종목명'])} <span style='color:{MUTE};font-size:11px'>{pct(b['등락률'])}</span>") \
             + td(man(b["일손익_만원"]), "right", col(b["일손익_만원"]), True) + td(bar(b)) + "</tr>"
 
-    # 종목 코멘트
+    # 종목 코멘트: 종목별 카드(헤더 + 라벨 행). Outlook 호환 위해 p·table만 사용
+    def para(lines, bold_last=False):
+        out = ""
+        for k, ln in enumerate(lines):
+            w = "font-weight:bold;" if bold_last and k == len(lines) - 1 else ""
+            out += f'<p style="margin:0 0 4px 0;{LH}font-size:13px;{w}{FONT}">{ln}</p>'
+        return out
+
+    def lrow(label, inner):
+        return (f'<tr><td width="70" style="{BD}background:#fafafa;padding:8px;font-size:12px;color:{MUTE};'
+                f'vertical-align:top;white-space:nowrap;{FONT}">{e(label)}</td>'
+                f'<td style="{BD}padding:8px 10px;vertical-align:top;{FONT}">{inner}</td></tr>')
+
     cards = ""
     for it in issues:
-        r = "<br>".join(e(x) for x in it.get("R", "").split("\n"))
+        rl = [x.strip() for x in it.get("R", "").split("\n") if x.strip()]
+        what, judge = rl[:-1], rl[-1:] if rl else []
+        sl = []
+        for x in it.get("S", "").split("\n"):
+            x = x.strip()
+            if not x:
+                continue
+            m = re.match(r"^([BMP]):\s*(.*)$", x)
+            sl.append(f"<b>{m.group(1)}</b> &nbsp;{e(m.group(2))}" if m else e(x))
         t = it.get("T", "")
-        chk = t[t.find("체크할 것"):] if "체크할 것" in t else ""
-        cards += (f'<tr><td style="padding:10px 12px;border-bottom:1px solid {LINE};{FONT}">'
-                  f'<div style="font-size:14px;font-weight:bold">{e(it["종목명"])} '
-                  f'<span style="color:{col(it["등락률"])}">{pct(it["등락률"])}</span></div>'
-                  f'<div style="font-size:13px;line-height:1.6;margin-top:4px;color:#1f2937">{r}</div>'
-                  + (f'<div style="font-size:12px;color:{MUTE};margin-top:4px">{e(chk)}</div>' if chk else "")
-                  + "</td></tr>")
+        chk = t[t.find("체크할 것") + 5:].lstrip(": ") if "체크할 것" in t else ""
+        chks = [e(c.strip()) for c in re.split(r"(?=[①②③④⑤])", chk) if c.strip()]
+        head = (f'<tr><td colspan="2" style="{BD}background:{HEAD};padding:8px 10px;{FONT}">'
+                f'<span style="font-size:15px;font-weight:bold">{e(it["종목명"])}</span>'
+                f'&nbsp;&nbsp;<span style="font-size:13px">{it["종가"]:,.0f}원</span>'
+                f'&nbsp;&nbsp;<span style="font-size:13px;font-weight:bold;color:{col(it["등락률"])}">{pct(it["등락률"])}</span>'
+                f'&nbsp;&nbsp;<span style="font-size:12px;color:{MUTE}">펀드손익</span> '
+                f'<span style="font-size:13px;font-weight:bold;color:{col(it["일손익_만원"])}">{man(it["일손익_만원"])}원</span>'
+                f'&nbsp;&nbsp;<span style="font-size:12px;color:{MUTE}">평단대비</span> '
+                f'<span style="font-size:13px;color:{col(it["평단대비"])}">{pct(it["평단대비"], 1)}</span></td></tr>')
+        body_rows = lrow("무슨 일", para([e(x) for x in what]))
+        if judge:
+            body_rows += lrow("판단", para([e(x) for x in judge], bold_last=True))
+        if sl:
+            body_rows += lrow("B · M · P", para(sl))
+        if chks:
+            body_rows += lrow("체크", para(chks))
+        cards += (f'<table cellpadding="0" cellspacing="0" width="100%" border="1" bordercolor="{LINE}" '
+                  f'style="border-collapse:collapse;{BD}margin:0 0 14px 0">{head}{body_rows}</table>'
+                  f'<p style="margin:0;font-size:6px;line-height:6px">&nbsp;</p>')
 
     # 대응
     arow = th(["구분", "종목", "내용"], ["left", "left", "left"])
@@ -161,7 +197,7 @@ def build(d, page, xlsx):
 <ul style="margin:6px 0 0;padding-left:18px">{bullets(summary)}</ul></div>
 {h2('이슈 종목')}{table(rows)}
 {h2('손익 기여 상·하위 5')}{table(crow)}
-{h2('종목 코멘트')}{table(cards)}
+{h2('종목 코멘트')}{cards}
 {h2('대응 방안')}{table(arow)}
 {h2('시장')}<ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.6">{bullets(market)}</ul>
 {h2('다가오는 일정')}{table(srow)}
