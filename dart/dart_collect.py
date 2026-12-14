@@ -46,8 +46,14 @@ def num(x):
         return None
 
 # ---------------------------------------------------------------- 0. 고유번호 매핑
-z = requests.get(f"{BASE}/corpCode.xml", params={"crtfc_key": KEY}, timeout=60)
-root = ET.fromstring(zipfile.ZipFile(io.BytesIO(z.content)).read("CORPCODE.xml"))
+# corpCode.xml 은 수 MB 이고 서버 전송이 느릴 때가 있다(클라우드에서 120초에 1.8MB).
+# 받아 둔 corpCode.zip 이 7일 이내면 재사용하고, 없으면 넉넉한 시간으로 받아 저장한다.
+CORP_ZIP = "corpCode.zip"
+if not (os.path.exists(CORP_ZIP) and time.time() - os.path.getmtime(CORP_ZIP) < 7 * 86400):
+    z = requests.get(f"{BASE}/corpCode.xml", params={"crtfc_key": KEY}, timeout=900)
+    z.raise_for_status()
+    open(CORP_ZIP, "wb").write(z.content)
+root = ET.fromstring(zipfile.ZipFile(CORP_ZIP).read("CORPCODE.xml"))
 code_map = {e.findtext("stock_code").strip(): e.findtext("corp_code")
             for e in root.iter("list") if e.findtext("stock_code").strip()}
 tickers = [t.strip().zfill(6) for t in open("tickers.txt", encoding="utf-8") if t.strip()]

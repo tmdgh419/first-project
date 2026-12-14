@@ -69,7 +69,7 @@ def load_holdings():
         a, b = rows[i], rows[i + 1]
         if not a or len(a) < 7 or a[2] != "국내주식":
             continue
-        name = str(a[3]).strip()
+        name = re.sub(r"\(주\)|㈜|주식회사", "", str(a[3])).strip()
         if name.startswith("소계"):
             continue
         isin = str(b[3]).strip() if b and b[3] else ""
@@ -77,6 +77,14 @@ def load_holdings():
         h = hold.setdefault(code or name, {"종목명": name, "코드": code, "수량": 0, "취득액": 0})
         h["수량"] += a[4] or 0
         h["취득액"] += a[6] or 0
+        # 명세부 기준일 종가·시가총액(전 거래일 KRX). 오늘 등락 계산의 기준.
+        if len(a) > 23 and a[23] and not h.get("명세부종가"):
+            h["명세부종가"] = a[23]
+            h["명세부일자"] = str(a[0])[:10] if a[0] else None
+            mc = a[-1] if isinstance(a[-1], (int, float)) else None
+            if mc:
+                h["명세부시총_억"] = round(mc / 1e8)
+                h["명세부주식수"] = round(mc / a[23])
     for h in hold.values():
         h["평단"] = round(h["취득액"] / h["수량"]) if h["수량"] else None
     print(f"통합명세부: {os.path.basename(path)} / 국내주식 {len(hold)}종목")
@@ -151,9 +159,9 @@ def load_prices(date):
 
 
 # ---------------------------------------------------------------- DART
-def dart(path, **params):
+def dart(path, timeout=30, **params):
     params["crtfc_key"] = DART_KEY
-    r = requests.get(f"https://opendart.fss.or.kr/api/{path}", params=params, timeout=30)
+    r = requests.get(f"https://opendart.fss.or.kr/api/{path}", params=params, timeout=timeout)
     r.raise_for_status()
     return r
 
@@ -162,7 +170,11 @@ def corp_codes():
     cache = os.path.join(DATA, "corpcode.json")
     if os.path.exists(cache) and time.time() - os.path.getmtime(cache) < 7 * 86400:
         return json.load(open(cache, encoding="utf-8"))
-    z = zipfile.ZipFile(io.BytesIO(dart("corpCode.xml").content))
+    local = os.path.join(os.path.dirname(ROOT), "dart", "corpCode.zip")  # dart_collect.py 가 받아 둔 파일
+    if os.path.exists(local) and time.time() - os.path.getmtime(local) < 7 * 86400:
+        z = zipfile.ZipFile(local)
+    else:  # 수 MB, 서버 전송이 느릴 때가 있어 넉넉히 기다린다
+        z = zipfile.ZipFile(io.BytesIO(dart("corpCode.xml", timeout=900).content))
     root = ET.fromstring(z.read(z.namelist()[0]))
     m = {}
     for el in root.iter("list"):
@@ -307,9 +319,13 @@ def main():
     for h in holds:
         p = px.get(h["코드"], {})
         row = {**h, **p}
+        if h.get("명세부주식수"):  # KRX 시총÷종가로 역산한 명세부 주식수를 우선한다
+            row["상장주식수"] = h["명세부주식수"]
         row.pop("취득액", None)
-        if p.get("종가") and p.get("상장주식수"):
-            row["시가총액_억"] = round(p["종가"] * p["상장주식수"] / 1e8)
+        if p.get("종가") and row.get("상장주식수"):
+            row["시가총액_억"] = round(p["종가"] * row["상장주식수"] / 1e8)
+        if p.get("종가") and h.get("명세부종가"):
+            row["명세부대비"] = round(p["종가"] / h["명세부종가"] - 1, 4)
         if p.get("종가") and h["평단"]:
             row["평단대비"] = round(p["종가"] / h["평단"] - 1, 4)
         cc = corp.get(h["코드"])
@@ -347,7 +363,7 @@ def main():
     meta = {"날짜": date, "통합명세부": src, "기준일지": jfile, "종목수": len(out)}
     base = os.path.join(DATA, "daily", date)
     json.dump({"meta": meta, "종목": out}, open(base + ".json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    cols = ["종목명", "코드", "평단", "평단출처", "종가검증", "종가", "전일대비", "등락률", "평단대비", "시가총액_억", "상장주식수",
+    cols = ["종목명", "코드", "평단", "평단출처", "종가검증", "명세부종가", "명세부대비", "종가", "전일대비", "등락률", "평단대비", "시가총액_억", "상장주식수",
             "자본총계_억", "누적순이익_억", "재무기준", "주당배당금", "컨센서스K", "기존K", "기존L", "기존P", "이슈후보"]
     with open(base + ".csv", "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
