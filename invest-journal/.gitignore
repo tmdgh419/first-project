@@ -1,0 +1,15 @@
+.env
+logs/
+data/corpcode.json
+data/fin_cache.json
+__pycache__/
+~$*
+# 펀드 보유 내역: 커밋 여부를 사용자가 정하기 전까지 제외
+입력/통합명세부*
+입력/컨센서스*
+# 저장소가 public: 보유 종목·평단이 드러나는 파일은 모두 제외
+입력/
+일지/
+data/
+기록/
+CLAUDE.md
