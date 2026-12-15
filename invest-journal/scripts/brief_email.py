@@ -292,7 +292,6 @@ def build(d, page, xlsx, attached=False):
 {lock_html}
 {h2('다가오는 시장 일정')}{table(srow)}
 <div style="margin-top:18px;font-size:13px">{links}</div>
-{footnotes(GLOSS_SRC)}
 <div style="margin-top:12px;font-size:11px;color:{MUTE}">종가는 한국거래소 정규장 마감 가격이다(키움증권 일봉으로 검증). 펀드 손익은 보유 수량 × (오늘 종가 − 전일 종가)로 계산한다. 매매 판단은 검토 의견이며 실제 주문이 아니다.</div>
 </td></tr></table></body></html>"""
 
