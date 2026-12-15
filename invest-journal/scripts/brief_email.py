@@ -275,6 +275,23 @@ def build(d, page, xlsx, attached=False):
     if xlsx:
         links += (" · " if links else "") + f'<a href="{e(xlsx)}" style="color:#2563eb">투자일지 엑셀</a>'
 
+    # House View: 모닝브리핑·투자운용본부 회의 자료를 근거로 쓴 결론 및 제언 (메일 맨 끝)
+    hv = plain.get("house_view") or {}
+    hv_html = ""
+    if hv:
+        def block(title, xs, bold=False):
+            if not xs:
+                return ""
+            w = "font-weight:bold;" if bold else ""
+            items = "".join(f'<p style="margin:0 0 5px;font-size:13px;line-height:21px;{w}{FONT}">• {e(x)}</p>' for x in xs)
+            return (f'<tr><td width="92" valign="top" bgcolor="#fafafa" style="{BD}padding:8px;font-size:12px;color:{MUTE};'
+                    f'white-space:nowrap;{FONT}">{e(title)}</td><td valign="top" style="{BD}padding:8px 10px">{items}</td></tr>')
+        src = hv.get("근거", "")
+        hv_html = (h2("에이치스톤자산운용 House View: 결론 및 제언")
+                   + f'<table cellpadding="0" cellspacing="0" width="100%" border="1" bordercolor="{LINE}" style="border-collapse:collapse;{BD}">'
+                   + block("시장 상황", hv.get("시장", [])) + block("단기 전략", hv.get("전략", []))
+                   + block("결론 및 제언", hv.get("결론", []), bold=True) + "</table>"
+                   + (f'<p style="margin:4px 0 0;font-size:11px;color:{MUTE};{FONT}">근거: {e(src)}</p>' if src else ""))
     GLOSS_SRC = re.sub(r"<[^>]+>", "", cards + rows + arow + srow + lrows + " ".join(summary + market))
     body = f"""<!DOCTYPE html><html><body style="margin:0;padding:0;background:#ffffff">
 <table cellpadding="0" cellspacing="0" width="100%" style="max-width:860px;{FONT}color:#111827"><tr><td style="padding:16px">
@@ -291,6 +308,7 @@ def build(d, page, xlsx, attached=False):
 {h2('시장')}{bullets(market)}
 {lock_html}
 {h2('다가오는 시장 일정')}{table(srow)}
+{hv_html}
 <div style="margin-top:18px;font-size:13px">{links}</div>
 <div style="margin-top:12px;font-size:11px;color:{MUTE}">종가는 한국거래소 정규장 마감 가격이다(키움증권 일봉으로 검증). 펀드 손익은 보유 수량 × (오늘 종가 − 전일 종가)로 계산한다. 매매 판단은 검토 의견이며 실제 주문이 아니다.</div>
 </td></tr></table></body></html>"""
