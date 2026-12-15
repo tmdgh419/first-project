@@ -3,7 +3,8 @@
 입력: data/brief/out/{DATE}/*.json (build_briefing.py 출력)
 출력: data/brief/out/{DATE}/email.html, email.txt
 Outlook·Gmail 호환: table 레이아웃, 인라인 스타일만 사용.
-사용: python scripts/brief_email.py --date 20261214 [--page URL] [--xlsx URL]
+사용: python scripts/brief_email.py --date 20261214 [--attached] [--page URL] [--xlsx URL]
+팀 배포용은 --attached 만 쓴다(링크는 비공개라 팀원이 못 연다).
 """
 import argparse
 import html
@@ -67,7 +68,7 @@ def h2(t):
             f'border-left:4px solid #111827;color:#111827">{e(t)}</h3>')
 
 
-def build(d, page, xlsx):
+def build(d, page, xlsx, attached=False):
     hold = load(d, "holdings")
     issues = load(d, "issues")
     meta = {m["key"]: m["value"] for m in load(d, "meta")}
@@ -180,8 +181,8 @@ def build(d, page, xlsx):
         srow += "<tr>" + td(e(s["날짜"][5:])) + td(e(s["D"]), color=MUTE) + td(e(s["종목"])) \
             + td(e(s["일정"]), nowrap=False) + "</tr>"
 
-    bullets = lambda xs: "".join(f'<li style="margin:3px 0">{e(x)}</li>' for x in xs)
-    links = ""
+    bullets = lambda xs: "".join(f'<p style="margin:2px 0;font-size:13px;line-height:21px">• {e(x)}</p>' for x in xs)
+    links = "투자일지 엑셀은 첨부파일로 보낸다. " if attached else ""
     if page:
         links += f'<a href="{e(page)}" style="color:#2563eb">브리핑 페이지(전 종목 표·차트)</a>'
     if xlsx:
@@ -192,14 +193,14 @@ def build(d, page, xlsx):
 <div style="font-size:12px;color:{MUTE}">{e(day)} · 기준 {e(meta.get('통합명세부',''))} 종가</div>
 <div style="font-size:20px;font-weight:bold;margin:4px 0 12px">{mmdd} 장마감 브리핑</div>
 {kpi}
-<div style="background:#f9fafb;border:1px solid {LINE};padding:10px 14px;margin-top:12px;font-size:13px;line-height:1.6">
+<table cellpadding="0" cellspacing="0" width="100%" border="1" bordercolor="{LINE}" style="border-collapse:collapse;margin-top:12px"><tr><td bgcolor="#f9fafb" style="border:1px solid {LINE};padding:10px 14px;font-size:13px;line-height:21px">
 <b>지수</b> {e(meta.get('지수',''))} &nbsp;|&nbsp; <b>수급</b> {e(meta.get('수급',''))}
-<ul style="margin:6px 0 0;padding-left:18px">{bullets(summary)}</ul></div>
+{bullets(summary)}</td></tr></table>
 {h2('이슈 종목')}{table(rows)}
 {h2('손익 기여 상·하위 5')}{table(crow)}
 {h2('종목 코멘트')}{cards}
 {h2('대응 방안')}{table(arow)}
-{h2('시장')}<ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.6">{bullets(market)}</ul>
+{h2('시장')}{bullets(market)}
 {h2('다가오는 일정')}{table(srow)}
 <div style="margin-top:18px;font-size:13px">{links}</div>
 <div style="margin-top:12px;font-size:11px;color:{MUTE}">종가: KRX 종가(키움 일봉 검증). 손익: 수량×(종가−통합명세부 종가). 매매 판단은 검토 의견이며 실제 주문이 아니다.</div>
@@ -218,8 +219,9 @@ def main():
     ap.add_argument("--date", required=True)
     ap.add_argument("--page", default="")
     ap.add_argument("--xlsx", default="")
+    ap.add_argument("--attached", action="store_true", help="엑셀을 첨부로 보낼 때 본문에 안내 문구를 넣는다")
     a = ap.parse_args()
-    subject, body, txt = build(a.date, a.page, a.xlsx)
+    subject, body, txt = build(a.date, a.page, a.xlsx, a.attached)
     out = ROOT / "data/brief/out" / a.date
     (out / "email.html").write_text(body, encoding="utf-8")
     (out / "email.txt").write_text(txt, encoding="utf-8")
