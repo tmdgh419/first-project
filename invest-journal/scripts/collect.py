@@ -321,7 +321,7 @@ def main():
     else:
         print("DART_API_KEY 없음 → 공시·재무 생략")
 
-    out = []
+    out, stale = [], []
     for h in holds:
         p = px.get(h["코드"], {})
         row = {**h, **p}
@@ -330,6 +330,14 @@ def main():
         row.pop("취득액", None)
         if p.get("종가") and row.get("상장주식수"):
             row["시가총액_억"] = round(p["종가"] * row["상장주식수"] / 1e8)
+        # 통합명세부가 전 거래일 것이 아니면(파일 미갱신) 스냅샷 전일종가를 기준으로 쓴다.
+        if p.get("종가") is not None and p.get("전일대비") is not None:
+            prev = p["종가"] - p["전일대비"]
+            if h.get("명세부종가") and abs(h["명세부종가"] - prev) > 0.5:
+                row["명세부원종가"] = h["명세부종가"]
+                row["명세부종가"] = h["명세부종가"] = prev
+                row["기준종가출처"] = "스냅샷 전일종가(통합명세부 미갱신)"
+                stale.append(h["종목명"])
         if p.get("종가") and h.get("명세부종가"):
             row["명세부대비"] = round(p["종가"] / h["명세부종가"] - 1, 4)
         if p.get("종가") and h["평단"]:
@@ -367,6 +375,9 @@ def main():
         json.dump(fin_cache, open(cache_path, "w", encoding="utf-8"), ensure_ascii=False)
 
     meta = {"날짜": date, "통합명세부": src, "기준일지": jfile, "종목수": len(out)}
+    if stale:
+        meta["기준종가"] = f"통합명세부 종가가 전일종가와 다름 → {len(stale)}종목 스냅샷 전일종가 사용(명세부 미갱신 또는 권리락)"
+        print(meta["기준종가"])
     base = os.path.join(DATA, "daily", date)
     json.dump({"meta": meta, "종목": out}, open(base + ".json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     cols = ["종목명", "코드", "평단", "평단출처", "종가검증", "명세부종가", "명세부대비", "종가", "전일대비", "등락률", "평단대비", "시가총액_억", "상장주식수",
