@@ -287,10 +287,10 @@ def build(d, page, xlsx, attached=False):
             return (f'<tr><td width="92" valign="top" bgcolor="#fafafa" style="{BD}padding:8px;font-size:12px;color:{MUTE};'
                     f'white-space:nowrap;{FONT}">{e(title)}</td><td valign="top" style="{BD}padding:8px 10px">{items}</td></tr>')
         src = hv.get("근거", "")
-        hv_html = (h2("에이치스톤자산운용 House View: 결론 및 제언")
+        hv_html = (h2("에이치스톤자산운용 House View")
                    + f'<table cellpadding="0" cellspacing="0" width="100%" border="1" bordercolor="{LINE}" style="border-collapse:collapse;{BD}">'
-                   + block("시장 상황", hv.get("시장", [])) + block("단기 전략", hv.get("전략", []))
-                   + block("결론 및 제언", hv.get("결론", []), bold=True) + "</table>"
+                   + block("시장 상황", hv.get("시장", [])) + block("우리의 전략", hv.get("전략", []))
+                   + block("우리의 행동", hv.get("행동", hv.get("결론", [])), bold=True) + "</table>"
                    + (f'<p style="margin:4px 0 0;font-size:11px;color:{MUTE};{FONT}">근거: {e(src)}</p>' if src else ""))
     GLOSS_SRC = re.sub(r"<[^>]+>", "", cards + rows + arow + srow + lrows + " ".join(summary + market))
     body = f"""<!DOCTYPE html><html><body style="margin:0;padding:0;background:#ffffff">
