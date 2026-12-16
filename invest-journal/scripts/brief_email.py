@@ -162,14 +162,14 @@ def build(d, page, xlsx, attached=False):
            + "</tr></table>")
 
     # 이슈 종목 표
-    rows = th(["종목", "종가", "등락률", "평균 매입가 대비", "펀드 손익", "원인", "판단"],
-              ["left", "right", "right", "right", "right", "left", "left"])
+    rows = th(["종목", "종가", "등락률", "평균 매입가 대비", "펀드 손익", "원인"],
+              ["left", "right", "right", "right", "right", "left"])
     for it in issues:
         rows += "<tr>" + td(f"<b>{e(it['종목명'])}</b>") + td(f"{it['종가']:,.0f}", "right") \
             + td(pct(it["등락률"]), "right", col(it["등락률"]), True) \
             + td(pct(it["평단대비"], 1), "right", col(it["평단대비"])) \
             + td(man(it["일손익_만원"]), "right", col(it["일손익_만원"]), True) \
-            + td(e(it.get("원인", "")), nowrap=False) + td(e(it.get("판단", "")), nowrap=False) + "</tr>"
+            + td(e(it.get("원인", "")), nowrap=False) + "</tr>"
 
     # 기여도 상·하위 5
     srt = sorted(hold, key=lambda h: h["일손익_만원"], reverse=True)
@@ -228,7 +228,7 @@ def build(d, page, xlsx, attached=False):
             sl = [f"<b>{lb}</b> &nbsp;{e(pc[k])}" for k, lb in (("사업", "사업"), ("경영", "경영·공시"), ("주가", "주가 평가")) if pc.get(k)]
             chks = [e(f"{i}. {c}") for i, c in enumerate(pc.get("확인", []), 1)]
         body_rows = lrow("오늘 있었던 일", para([e(x) for x in what]))
-        if judge:
+        if judge and not plain.get("actions"):  # 메일 JSON이 있으면 판단은 대응 방안 표에만 쓴다
             body_rows += lrow("판단", para([e(x) for x in judge], bold_last=True))
         if sl:
             body_rows += lrow("근거", para(sl))
@@ -269,7 +269,7 @@ def build(d, page, xlsx, attached=False):
     lock_html = (h2("펀드 확약 해제 일정 (앞으로 60일)") + table(lrows)) if lk else ""
 
     bullets = lambda xs: "".join(f'<p style="margin:2px 0;font-size:13px;line-height:21px">• {e(x)}</p>' for x in xs)
-    links = "투자일지 엑셀은 첨부파일로 보낸다. " if attached else ""
+    links = "※ 투자일지 엑셀 첨부 " if attached else ""
     if page:
         links += f'<a href="{e(page)}" style="color:#2563eb">브리핑 페이지(전 종목 표·차트)</a>'
     if xlsx:
@@ -305,7 +305,7 @@ def build(d, page, xlsx, attached=False):
 {h2('오늘 손익에 많이 기여한 종목 (상위·하위 5개)')}{table(crow)}
 {h2('종목 코멘트')}{cards}
 {h2('대응 방안')}{table(arow)}
-{h2('시장')}{bullets(market)}
+{(h2('시장') + bullets(market)) if market else ''}
 {lock_html}
 {h2('다가오는 시장 일정')}{table(srow)}
 {hv_html}
@@ -314,7 +314,7 @@ def build(d, page, xlsx, attached=False):
 </td></tr></table></body></html>"""
 
     txt = [subject, ""] + [f"- {s}" for s in summary] + ["", "[이슈 종목]"]
-    txt += [f"{i['종목명']} {i['종가']:,.0f} {pct(i['등락률'])} 손익 {man(i['일손익_만원'])} | {i.get('원인','')} → {i.get('판단','')}"
+    txt += [f"{i['종목명']} {i['종가']:,.0f} {pct(i['등락률'])} 손익 {man(i['일손익_만원'])} | {i.get('원인','')}"
             for i in issues]
     txt += ["", "[대응]"] + [f"{a['구분']} {a['종목']}: {a['내용']}" for a in actions]
     txt += ["", page or "", xlsx or ""]
