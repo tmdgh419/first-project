@@ -1,7 +1,4 @@
 .env
 data/raw/
 __pycache__/
-.pytest_cache/
-# 100MB 초과: 재생성 (src/collect_krx.py --merge-only, src/tech_indicators.py)
-data/processed/prices_daily.parquet
-data/processed/tech_indicators.parquet
+data/manual/infostock/

@@ -1,0 +1,50 @@
+theme_id,infostock_code,infostock_name,n_stocks,role,note
+robot,587,피지컬 AI/휴머노이드 로봇,48,core,
+robot,505,로봇(산업용/협동로봇 등),82,core,
+robot,99,지능형로봇/인공지능(AI),71,review,AI 소프트웨어 종목 섞임
+dc_cooling,560,냉각시스템(액침냉각 등),13,core,
+dc_cooling,619,데이터센터,33,review,통신·건설 등 넓음
+security,55,보안주(정보),53,core,
+security,426,양자암호/양자컴퓨팅,27,review,양자컴퓨팅 종목 섞임
+battery,64,2차전지,100,core,
+battery,446,2차전지(소재/부품),72,core,소재
+battery,449,2차전지(생산),3,core,셀
+battery,472,2차전지(전고체),29,sub,
+battery,503,2차전지(LFP/리튬인산철),12,sub,
+battery,523,리튬,20,sub,
+battery,579,2차전지(나트륨이온),8,sub,
+battery,445,2차전지(장비),46,review,장비: 셀+소재 결정에 없음
+nuclear,205,원자력발전,50,core,
+nuclear,401,원자력발전소 해체,15,sub,
+holdco_lowpbr,111,지주사,100,core,
+holdco_lowpbr,567,밸류업(24년 기업가치 제고계획 발표),91,sub,
+holdco_lowpbr,571,밸류업(25년 기업가치 제고계획 발표),84,sub,
+holdco_lowpbr,568,코리아 밸류업 지수(Korea Value-up Index),99,review,"지수 편입 99종목, 넓음"
+power_grid,123,전력설비,34,core,
+power_grid,178,전선,8,core,
+power_grid,229,스마트그리드(지능형전력망),20,sub,
+power_grid,329,전력저장장치(ESS),41,review,ESS: 2차전지와 겹침
+biosimilar,241,바이오시밀러(복제 바이오의약품),21,core,
+new_drug,389,면역항암제,36,core,
+new_drug,540,비만치료제,37,review,비만치료제
+new_drug,172,제약업체,89,review,"제약업체 89종목, 넓음"
+china_consumer,380,면세점,8,core,
+china_consumer,110,화장품,95,core,
+china_consumer,47,카지노,6,core,
+china_consumer,147,여행,9,core,
+china_consumer,407,호텔/리조트,14,sub,
+aerospace,200,우주항공산업(누리호/인공위성 등),42,core,
+aerospace,379,항공기부품,16,core,
+aerospace,584,스페이스X(SpaceX),14,sub,
+auto_parts,27,자동차부품,100,core,
+auto_parts,159,자동차 대표주,7,review,완성차 대표주
+defense,144,방위산업/전쟁 및 테러,73,core,
+semi_substrate,608,반도체 기판(FC-BGA/PCB/MLB 등),14,core,
+semi_substrate,557,유리 기판,21,core,
+semi_substrate,287,PCB(FPCB 등),30,review,PCB 일반
+semi_hbm,536,HBM(고대역폭메모리),35,core,
+semi_hbm,12,반도체 장비,97,core,
+semi_hbm,14,반도체 재료/부품,73,core,
+semi_hbm,547,CXL(컴퓨트익스프레스링크),13,sub,
+semi_hbm,599,소캠(SOCAMM),11,sub,
+optical,586,광통신(광케이블/광섬유 등),15,core,
