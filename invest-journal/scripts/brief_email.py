@@ -254,18 +254,19 @@ def build(d, page, xlsx, attached=False):
 
     # 펀드 확약 해제(입력/펀드_확약_내용_정리_*.xlsx → data/lockup.json)
     price = {h["종목명"]: h.get("종가") for h in hold}
-    lrows = th(["팔 수 있는 날", "남은 기간", "종목", "확약 내용", "펀드별 수량"], ["center", "center", "center", "left", "left"])
+    lrows = th(["팔 수 있는 날", "남은 기간", "종목", "확약", "공모가", "오늘 종가", "공모가 대비", "해제 수량", "펀드별 수량"],
+               ["center", "center", "center", "center", "right", "right", "right", "right", "left"])
     lk = lockup.upcoming(today, 60)
     for x in lk:
-        sent = (f"{kdate(x['상장일'])} 상장 때 {x['기간']} 의무보유확약을 걸고 공모가 {won(x['공모가'])}에 받은 주식 "
-                f"{x['합계']:,}주가 {kdate(x['해제일'])}부터 팔 수 있게 풀린다.")
         cp = price.get(x["종목"]) or next((v for k, v in price.items() if x["종목"] in k), None)
-        if cp and x.get("공모가"):
-            r = cp / x["공모가"] * 100 - 100
-            sent += f" 오늘 종가는 {won(cp)}으로 공모가보다 {abs(r):.0f}% {'높다' if r >= 0 else '낮다'}."
+        r = (cp / x["공모가"] * 100 - 100) if cp and x.get("공모가") else None
         per = "<br>".join(f"{lockup.FUND_NAME[f]} {q:,}주" for f, q in x["펀드별수량"].items())
         lrows += "<tr>" + td(e(kdate(x["해제일"])), "center") + td(f"{x['남은일수']}일 뒤", "center", MUTE) \
-            + td(f"<b>{e(x['종목'])}</b>", "center") + td(e(sent), nowrap=False) + td(per) + "</tr>\n"
+            + td(f"<b>{e(x['종목'])}</b>", "center") + td(e(x["기간"]), "center") \
+            + td(f"{x['공모가']:,.0f}" if x.get("공모가") else "", "right") \
+            + td(f"{cp:,.0f}" if cp else "", "right") \
+            + td(pct(r, 1) if r is not None else "", "right", col(r) if r is not None else None, True) \
+            + td(f"{x['합계']:,}주", "right") + td(per) + "</tr>\n"
     lock_html = (h2("펀드 확약 해제 일정 (앞으로 60일)") + table(lrows)) if lk else ""
 
     bullets = lambda xs: "".join(f'<p style="margin:2px 0;font-size:13px;line-height:21px">• {e(x)}</p>' for x in xs)
