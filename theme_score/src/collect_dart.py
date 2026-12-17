@@ -73,7 +73,7 @@ def merge():
     for cat, pat in CATS:
         s = df[df["report_nm"].str.contains(pat) & df["stock_code"].str.strip().ne("")].copy()
         s["category"] = cat; ev.append(s)
-    ev = pd.concat(ev)[["rcept_dt", "rcept_no", "stock_code", "corp_code", "corp_name", "corp_cls",
+    ev = pd.concat(ev, ignore_index=True)[["rcept_dt", "rcept_no", "stock_code", "corp_code", "corp_name", "corp_cls",
                         "category", "report_nm", "is_correction", "is_withdrawal", "pblntf_ty"]]
     ev.to_parquet(ROOT / "data/processed/dart_events.parquet", index=False)
     print("list", len(df), "events", len(ev))
