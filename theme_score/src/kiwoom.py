@@ -11,11 +11,13 @@ def _env():
     return d
 
 class Kiwoom:
-    def __init__(self):
-        e = _env()
-        self.host = "https://mockapi.kiwoom.com" if e.get("KIWOOM_ENV", "mock") == "mock" else "https://api.kiwoom.com"
+    def __init__(self, env=None):
+        """env: 'mock' | 'real'. 생략하면 .env 의 KIWOOM_ENV(기본 mock). 실전 키는 KIWOOM_REAL_APP_KEY/SECRET."""
+        e = _env(); env = env or e.get("KIWOOM_ENV", "mock")
+        self.host = "https://mockapi.kiwoom.com" if env == "mock" else "https://api.kiwoom.com"
+        pre = "KIWOOM_" if env == "mock" else "KIWOOM_REAL_"
         r = requests.post(self.host + "/oauth2/token", json={"grant_type": "client_credentials",
-              "appkey": e["KIWOOM_APP_KEY"], "secretkey": e["KIWOOM_APP_SECRET"]}, timeout=20)
+              "appkey": e[pre + "APP_KEY"], "secretkey": e[pre + "APP_SECRET"]}, timeout=20)
         j = r.json()
         if "token" not in j:
             raise RuntimeError(f"토큰 발급 실패: {j.get('return_code')} {j.get('return_msg')}")
