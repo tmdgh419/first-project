@@ -2,3 +2,6 @@
 data/raw/
 __pycache__/
 data/manual/infostock/
+output/demo_*
+data/processed/infostock_*
+data/processed/demo_*

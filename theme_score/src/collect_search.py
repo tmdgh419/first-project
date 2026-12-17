@@ -83,12 +83,12 @@ def fetch(cfg, keys, body, end):
         return c, False
     hdr = {"X-NCP-APIGW-API-KEY-ID": keys["NAVER_CLIENT_ID"], "X-NCP-APIGW-API-KEY": keys["NAVER_CLIENT_SECRET"],
            "Content-Type": "application/json"}
-    for attempt in range(4):
+    for attempt in range(6):
         r = requests.post(cfg["search"]["api_url"], headers=hdr, data=json.dumps(body), timeout=60)
         if r.status_code == 200:
             break
-        if r.status_code in (429, 500, 502, 503):
-            time.sleep(2 ** attempt); continue
+        if r.status_code in (429, 500, 502, 503) or (r.status_code == 400 and '"errorCode":500' in r.text):
+            time.sleep(2 ** attempt + 1); continue   # 400 + errorCode 500 = 서버 일시 오류
         raise RuntimeError(f"검색어 트렌드 호출 실패 {r.status_code}: {r.text[:200]}")
     j = r.json()
     d = RAW / TODAY.isoformat(); d.mkdir(parents=True, exist_ok=True)
