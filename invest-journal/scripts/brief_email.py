@@ -19,8 +19,8 @@ import lockup  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 UP, DN, MUTE, LINE, HEAD = "#d23c3c", "#2f6fd6", "#6b7280", "#c8ccd2", "#eef0f3"
 BD = f"border:1px solid {LINE};"
-LH = "line-height:20px;mso-line-height-rule:exactly;"
-FONT = "font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"
+LH = "line-height:20px;"
+FONT = "font-family:'Malgun Gothic',Arial,sans-serif;"
 
 
 def e(s):
