@@ -1,0 +1,231 @@
+# 테마 사전 v1.1 (2026-12-16) — 회사명 19개·다른 뜻 검색어 5개 제외(사용자 승인 2026-12-16). 구성 종목(members)은 미승인
+# v1.0 원본: data/manual/theme_dict_v1.0_backup.yaml — 사용자 승인 전. 승인 전에는 2단계 이후 진행 금지(명세서 3.3).
+#
+# 작성 근거
+#   - 모닝브리핑 3건의 테마 페이지(12/9·12/10·12/14 장 마감분) → data/processed/briefing_themes_draft.csv
+#   - 명세서 3.2절 후보 12개 + 브리핑에서 2회 이상 나온 테마(반도체 기판) + 보유 비중·일정 연동 테마(HBM·장비, 신약)
+#   - brief_count = 3건 중 상승 쪽 등장 횟수 "표/본문" (표 = 테마 등락률 표, 본문 = ↑ 서술만)
+#
+# 필드
+#   members      : 비워 둠. HTS 테마 분류로 사용자가 채운다(종목코드 6자리 문자열).
+#   members_since: 편입일을 알면 {"종목코드": "YYYY-MM-DD"}. 모르면 비워 두고 사후 편입 편향을 보고서 한계에 적는다.
+#   events       : data/manual/events.csv 의 series(연례 행사는 연도 없이, 예: CES). 일회성 일정은 event_id 와 series 가 같다
+#   hts_names    : 브리핑(HTS)에 찍힌 테마명. theme_alias.csv 로 연결한다.
+#   removed_keywords: 제외한 검색어와 이유. 회사명 = 개별 기업 뉴스가 테마 관심을 덮음, 다른 뜻 = 테마와 무관한 검색이 섞임
+#   kw_noise     : 데이터랩에서 다른 뜻 검색이 섞일 위험이 큰 검색어. 보정 구간에서 빼고 넣고 비교한다.
+#   exclusive_with: 구성 종목이 겹치면 안 되는 테마. 한 종목은 주 테마 하나에만 넣는다(아래 '로봇·자동차 부품 구분 규칙').
+#   # 브리핑 등장 종목 : 구성 종목 채울 때 참고용 (코드 아님)
+#
+# 로봇·자동차 부품 구분 규칙 (v0.2)
+#   1. 로봇 매출·수주 공시나 로봇 부품 공급 보도가 있는 종목 → robot
+#   2. 완성차·현대모비스처럼 매출 대부분이 자동차인 대형주 → auto_parts (로봇 재료로 올라도 자동차로 둠)
+#   3. 둘 다 해당하는 중소형 부품사(감속기·기어·주조 등) → 최근 1년 주가 상승 재료가 로봇이면 robot, 아니면 auto_parts.
+#      판단 근거를 members_note 에 한 줄로 남김
+#   4. 검증 단계에서 두 테마 일간 수익률의 60일 상관계수가 0.8을 넘는 구간 비율을 보고 → 높으면 구성 재조정
+
+- theme_id: robot
+  name: 로봇·휴머노이드
+  brief_count: "2/0"
+  hts_names: ["피지컬 AI/휴머노이드 로봇"]
+  search_keywords: [휴머노이드, 휴머노이드 로봇, 로봇주, 피지컬AI, 피지컬 AI, 로봇 관절, 감속기, 액추에이터, 로봇 액추에이터, 협동로봇, 로봇 부품, 휴머노이드 관련주, 로봇 관련주]
+  kw_noise: [감속기]
+  removed_keywords: {테슬라 옵티머스: 회사명, 삼성 휴머노이드: 회사명, 레인보우로보틱스: 회사명, 로보티즈: 회사명}
+  members: []
+  members_since: {}
+  exclusive_with: [auto_parts]
+  members_note: {}
+  events: [CES, GTC, CN_ROBOT_EXPORT_LICENSE]
+  note: 삼성·현대차 부품사 확보 경쟁, 미 국방수권법 중국산 휴머노이드 배제, 中 관절 모듈 수출 허가제(12/29). 코스닥 신용 순증 상위 3종목이 모두 로봇(과열 신호)
+  # 브리핑 등장 종목: 이랜시스, 에이엘로봇, 씨메스로보틱스, 삼현, 한국피아이엠, 한라캐스트, 로보티즈, 레인보우로보틱스
+
+- theme_id: dc_cooling
+  name: 데이터센터 냉각
+  brief_count: "1/0"
+  hts_names: ["냉각시스템(액침냉각 등)"]
+  search_keywords: [액침냉각, 데이터센터 냉각, 수냉식 냉각, 액체냉각, 냉각 관련주, 액침냉각 관련주, 데이터센터 공조, 냉각수 분배장치, 서버 냉각, AI 데이터센터 냉각]
+  kw_noise: []
+  removed_keywords: {모덱서스: 회사명, CDU: 다른 뜻, 버티브: 회사명, 칠러: 다른 뜻}
+  members: []
+  members_since: {}
+  events: [AIDC_ACT, GTC, OCP, COMPUTEX]
+  note: 삼성전자 모덱서스 19.01조원 인수(2027년 3분기 완료 목표). 장중 급등분 반납(케이엔솔 +29.96% → +13.27%) → giveback 점검 대상
+  # 브리핑 등장 종목: 케이엔솔, 워트, 3S, GST
+
+- theme_id: security
+  name: 정보보안·양자암호
+  brief_count: "2/1"
+  hts_names: ["보안주(정보)", "양자암호"]
+  search_keywords: [보안주, 정보보안, 사이버보안, 해킹, 랜섬웨어, 보안 관련주, 양자암호, 양자내성암호, PQC, 양자암호통신, 사이버 공격, 정보보호 공시, 개인정보 유출, 화이트해커, 디도스]
+  kw_noise: [해킹, 개인정보 유출, 디도스]
+  removed_keywords: {안랩: 회사명}
+  members: []
+  members_since: {}
+  events: [SEC_DISCLOSURE_MANDATE]
+  note: 해킹 사고가 잦아 재료 반복성이 높음. 12/14 상한가 4종목·안랩 역대 최고가 → 과열 단계 판정 확인 필요. 공공 발주 확인이 지속성 근거
+  # 브리핑 등장 종목: 엔키화이트햇, 휴네시온, 샌즈랩, 한국전자인증, 안랩, 에스넷, 드림시큐리티, 에스투더블유, 아이티센엔텍
+
+- theme_id: battery
+  name: 2차전지(셀·소재)
+  brief_count: "0/1"
+  hts_names: ["2차전지", "2차전지(소재/부품)", "2차전지(LFP/리튬인산철)", "2차전지(생산)"]
+  search_keywords: [2차전지, 이차전지, 2차전지 관련주, 양극재, 음극재, 전해질, 분리막, 리튬, 전고체 배터리, 리튬인산철, LFP, 배터리 소재, ESS 배터리, 배터리 관세, 흑연 수출통제, 실리콘 음극재, 배터리 셀, 46파이 배터리]
+  kw_noise: [리튬]
+  removed_keywords: {LG에너지솔루션: 회사명}
+  members: []
+  members_since: {}
+  events: [INTERBATTERY, CN_BATTERY_EXPORT_CTRL, EU_BATTERY_PASSPORT]
+  note: 셀·소재 모두 포함(v0.2 결정). 검증 때 셀·소재 하위 수익률을 따로 계산해 같이 움직이는지 확인
+  # 브리핑 등장 종목: 삼성SDI, LG에너지솔루션, SKC
+
+- theme_id: nuclear
+  name: 원전
+  brief_count: "0/0"
+  hts_names: ["원자력발전", "원전(SMR)"]
+  search_keywords: [원전, 원전주, 원자력발전, SMR, 소형모듈원자로, 원전 수출, 체코 원전, 원전 관련주, 원전 비중, 신규 원전, 원전 기자재, 핵융합]
+  kw_noise: [핵융합]
+  removed_keywords: {두산에너빌리티: 회사명, 뉴스케일: 회사명}
+  members: []
+  members_since: {}
+  events: [NUCLEAR_DELIBERATION]
+  note: 12/17 2040년 원전 비중 공론화 권고안(확대 39~48% vs 감축 16~25%). 제12차 전력수급기본계획 확정은 연말 이후
+  # 브리핑 등장 종목: 두산에너빌리티
+
+- theme_id: holdco_lowpbr
+  name: 지주사·저PBR
+  brief_count: "0/0"
+  hts_names: ["지주사", "저PBR"]
+  search_keywords: [저PBR, 저PBR주, 밸류업, 기업가치 제고, 지주사, 지주회사, 자사주 소각, 주가누르기방지법, 상법 개정, 주주환원, 배당주, 고배당주, 지주사 할인, 밸류업 지수]
+  kw_noise: [배당주, 고배당주]
+  members: []
+  members_since: {}
+  events: []
+  note: 주가누르기방지법(PBR 0.8배 미만 순자산 기준, 2028년 시행). 연말 배당 시즌(12/28 매수 마감)과 겹침. 단기 모멘텀보다 이벤트 연동성이 약함
+  # 브리핑 등장 종목: 롯데지주
+
+- theme_id: power_grid
+  name: 전력설비
+  brief_count: "0/1"
+  hts_names: ["전력설비", "전선"]
+  search_keywords: [전력설비, 변압기, 초고압 변압기, 전력기기, 전선주, 송전망, 전력망, 배전, 분산에너지, ESS, BESS, 전력 관련주, 변압기 관련주, AI 전력, 데이터센터 전력, 전력망 투자, PJM]
+  kw_noise: [배전]
+  members: []
+  members_since: {}
+  events: [DIST_ENERGY_ACT, PJM_AUCTION, US_GRID_SECURITY_RULE, GTC, OCP]
+  note: 12월 정책 일정이 촘촘함(16·22·24일). AI 설비 투자 우려가 번질 때 반도체와 함께 빠짐(12/9) → down_mkt_rel 확인 대상
+  # 브리핑 등장 종목: HD현대일렉트릭, LS ELECTRIC, 한국전력
+
+- theme_id: biosimilar
+  name: 바이오시밀러
+  brief_count: "0/1"
+  hts_names: ["바이오시밀러(복제 바이오의약품)"]
+  search_keywords: [바이오시밀러, 바이오시밀러 관련주, 바이오시밀러법, 인터체인저블, 상호교환성, 피하주사 제형, SC제형, 바이오 CDMO, 위탁생산, 생물보안법, 약가 인하]
+  kw_noise: [약가 인하]
+  removed_keywords: {셀트리온: 회사명, 삼성바이오에피스: 회사명, 알테오젠: 회사명}
+  members: []
+  members_since: {}
+  events: [JPM, BIO_USA, BIO_KOREA]
+  note: 미 바이오시밀러 규제 완화법 상원 통과(약국 대체조제). CDMO를 함께 둘지 분리할지 결정 필요
+  # 브리핑 등장 종목: 알테오젠, 삼성바이오로직스
+
+- theme_id: new_drug
+  name: 신약·면역항암
+  brief_count: "1/0"
+  hts_names: ["면역항암제", "항암제"]
+  search_keywords: [면역항암제, 항암제, 신약 기술수출, 기술이전, 라이선스 아웃, ADC, 항체약물접합체, 이중항체, 임상 3상, 바이오 관련주, JP모건 헬스케어, 신약 개발, mRNA, 비만치료제]
+  kw_noise: [mRNA, 비만치료제]
+  members: []
+  members_since: {}
+  events: [JPM, AACR, ASCO, BIO_USA, ESMO, BIO_KOREA]
+  note: 펀드 보유 바이오 종목 다수 연동. JPM 발표 당일 재료 소멸 매도 경향 → days_to_event 점수의 직전 감점이 맞는지 검증
+  # 브리핑 등장 종목: 넥스아이, 카나프테라퓨틱스, 알지노믹스, 아이엠바이오로직스
+
+- theme_id: china_consumer
+  name: 중국 소비(화장품·여행)
+  brief_count: "0/0"
+  hts_names: ["화장품", "여행", "면세점", "카지노"]
+  search_keywords: [중국 단체관광, 유커, 중국인 관광객, 무비자 입국, 화장품주, K뷰티, 면세점, 카지노주, 한중 정상회담, 한한령, 중국 소비, 여행주, 화장품 수출, 중국 관련주]
+  kw_noise: [K뷰티]
+  members: []
+  members_since: {}
+  events: [CN_SPRING, CN_NATIONAL]
+  note: 12/15 미중 정상회담 등 외교 일정에 반응. 12/10 백화점 약세(소비 둔화)는 반대 신호
+  # 브리핑 등장 종목: (없음)
+
+- theme_id: aerospace
+  name: 우주항공
+  brief_count: "1/0"
+  hts_names: ["우주항공산업(누리호/인공위성 등)"]
+  search_keywords: [우주항공, 우주항공 관련주, 누리호, 인공위성, 저궤도 위성, 스페이스X 상장, 재사용 발사체, 우주항공청, 위성통신, 발사체, 제2우주센터, 위성 관련주]
+  kw_noise: []
+  removed_keywords: {스페이스X: 회사명, 스타링크: 회사명}
+  members: []
+  members_since: {}
+  events: [NURI, ADEX]
+  note: 제2우주센터 고흥 확정(약 1조원). 누리호 발사·스페이스X 상장 같은 확정 일정이 생기면 events에 추가
+  # 브리핑 등장 종목: 파이버프로, AP위성, 컨텍
+
+- theme_id: auto_parts
+  name: 자동차 부품
+  brief_count: "1/0"
+  hts_names: ["자동차 대표주", "자동차부품"]
+  search_keywords: [자동차 부품, 자동차부품주, 전장부품, 자동차 관세, 미국 자동차 관세, 메이드 인 유럽, EU 역내 생산 우대, 전기차 부품, 자동차 관련주, 전장, 현대차 실적, 차량용 반도체, 자동차 수출, 완성차]
+  kw_noise: [완성차]
+  removed_keywords: {현대모비스: 회사명}
+  members: []
+  members_since: {}
+  exclusive_with: [robot]
+  members_note: {}
+  events: [SEOUL_MOBILITY, IAA]
+  note: EU '메이드 인 유럽' 의회 표결(12/14 주간) 날짜 확정 시 events 추가. 로봇과 겹치는 종목은 상단 구분 규칙 적용. 검색어에서 로봇 연관어(현대차 부품사·자율주행)는 뺌
+  # 브리핑 등장 종목: 현대모비스, 네오오토, KG모빌리티, 한온시스템
+
+- theme_id: defense
+  name: 방산
+  brief_count: "0/0"
+  hts_names: ["방위산업/전쟁 및 테러"]
+  search_keywords: [방산, 방산주, 방위산업, K방산, 방산 수출, K2 전차, K9 자주포, 천무, 폴란드 방산, 무기 수출, 방산 관련주, 국방예산, 나토 국방비, 우크라이나 재건]
+  kw_noise: [우크라이나 재건]
+  members: []
+  members_since: {}
+  events: [ADEX]
+  note: 우크라이나 휴전 합의(G20)·중동 긴장 완화는 반대 방향 재료. '우크라이나 재건'은 별도 테마로 분리 검토
+  # 브리핑 등장 종목: (없음)
+
+- theme_id: semi_substrate
+  name: 반도체 기판
+  brief_count: "2/0"
+  hts_names: ["반도체 기판(FC-BGA/PCB/MLB 등)", "반도체 기판(FC-BGA/PCB 등)"]
+  search_keywords: [FC-BGA, 반도체 기판, 기판주, 유리기판, 패키지 기판, 기판 관련주, 메모리 기판, 서버 기판, 글라스 기판, ABF 기판, 기판 가격 인상]
+  kw_noise: []
+  removed_keywords: {PCB: 다른 뜻, MLB: 다른 뜻, MLCC: 다른 뜻}
+  members: []
+  members_since: {}
+  events: [SEMICON_KR, SEMICON_WEST, COMPUTEX]
+  note: 명세서 후보에 없던 테마. 브리핑 2회 등장 + 보유 종목(삼성전기·LG이노텍·인텍플러스) 연동. 메모리 기판 가격 인상(다올)
+  # 브리핑 등장 종목: LG이노텍, 다원넥스뷰, 코리아써키트, 삼성전기, 인텍플러스, 대덕전자
+
+- theme_id: semi_hbm
+  name: HBM·반도체 장비(소부장)
+  brief_count: "1/1"
+  hts_names: ["반도체 대표주(생산)", "반도체 장비", "HBM(고대역폭메모리)"]
+  search_keywords: [HBM, HBM4, 고대역폭메모리, 반도체 장비, 반도체주, TC본더, 하이브리드 본딩, 반도체 소부장, D램 가격, 메모리 반도체, 마이크론 실적, 반도체 관련주, 반도체 수출통제, 어드밴스드 패키징]
+  kw_noise: [반도체주]
+  removed_keywords: {한미반도체: 회사명}
+  members: []
+  members_since: {}
+  events: [SEMICON_KR, SEMICON_WEST, GTC, MU_EARNINGS, US_EXPORT_DEFERRAL_END]
+  note: 구성 종목은 장비·소재·부품만(v0.2 결정). 삼성전자·SK하이닉스·DB하이텍은 제외. 브리핑의 '반도체 대표주(생산)' 등장은 진행 변수(mention_20d)에만 참고로 연결
+  # 브리핑 등장 종목: SK하이닉스, 삼성전자, DB하이텍, 한미반도체, 솔브레인, 리노공업, 아이엠티
+
+- theme_id: optical
+  name: 광통신
+  brief_count: "0/1"
+  hts_names: ["광통신(광섬유/광케이블/광전송장비 등)", "광통신"]
+  search_keywords: [광통신, 광통신주, 광통신 관련주, 광트랜시버, 광모듈, CPO, 공동패키징광학, 실리콘포토닉스, 광섬유, 광케이블, 800G, 1.6T 광트랜시버, 데이터센터 광통신, 광부품, 광반도체]
+  kw_noise: [CPO]
+  removed_keywords: {코히런트: 회사명, 대한광통신: 회사명}
+  members: []
+  members_since: {}
+  events: [OFC, PHOTONICS_WEST, GTC, OCP, COMPUTEX]
+  note: v0.2 추가. 보유 종목 대한광통신(평단 대비 +79.2%) 연동. 12/9 AI 설비 우려 때 전력설비와 함께 하락, 12/14 반등 → power_grid 와 같이 움직이는지 검증
+  # 브리핑 등장 종목: 대한광통신, 파이버프로

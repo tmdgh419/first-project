@@ -1,0 +1,23 @@
+hts_theme_name,theme_id,status
+피지컬 AI/휴머노이드 로봇,robot,초안
+자동차 대표주,auto_parts,초안
+냉각시스템(액침냉각 등),dc_cooling,초안
+제지,,미연결
+낙태/피임,,미연결
+AI 안경,,미연결
+보안(일부),security,초안
+전력설비·광통신,power_grid,초안
+반도체 대표주(생산),semi_hbm,초안
+반도체 기판(FC-BGA/PCB/MLB 등),semi_substrate,초안
+보안주(정보),security,초안
+우주항공산업(누리호/인공위성 등),aerospace,초안
+백화점,china_consumer,초안
+리츠,,미연결
+면역항암제,new_drug,초안
+바이오(시밀러),biosimilar,초안
+반도체 기판(FC-BGA/PCB 등),semi_substrate,초안
+반도체 장비,semi_hbm,초안
+광통신,optical,초안
+전력설비,power_grid,초안
+2차전지,battery,초안
+항공,,미연결

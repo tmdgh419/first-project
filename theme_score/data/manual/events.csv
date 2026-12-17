@@ -1,0 +1,165 @@
+event_id,series,start_date,end_date,name,themes,announce_date,date_status,confidence,source,note
+JPM2018,JPM,2018-01-08,2018-01-11,JP모건 헬스케어 2018,new_drug;biosimilar,2017-07-12,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+CES2018,CES,2018-01-09,2018-01-12,CES 2018,robot,2017-07-13,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+SEMICON_KR2018,SEMICON_KR,2018-01-31,2018-02-02,SEMICON Korea 2018,semi_hbm;semi_substrate,2017-08-04,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+CN_SPRING2018,CN_SPRING,2018-02-16,2018-02-22,중국 춘절 연휴 2018,china_consumer,2017-08-20,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",춘절 당일~+6일
+OFC2018,OFC,2018-03-11,2018-03-15,OFC 2018,optical,2017-09-12,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+OCP2018,OCP,2018-03-20,2018-03-21,OCP 글로벌 서밋 2018,dc_cooling;power_grid;optical,2017-09-21,과거,하,"공개 일정(기억 기반 초안, 점검 필요)",당시 3월 개최
+GTC2018,GTC,2018-03-26,2018-03-29,NVIDIA GTC 2018,robot;power_grid;dc_cooling;semi_hbm;optical,2017-09-27,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+AACR2018,AACR,2018-04-14,2018-04-18,AACR 2018,new_drug,2017-10-16,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+ASCO2018,ASCO,2018-06-01,2018-06-05,ASCO 2018,new_drug,2017-12-03,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+BIO_USA2018,BIO_USA,2018-06-04,2018-06-07,BIO USA 2018,new_drug;biosimilar,2017-12-06,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+COMPUTEX2018,COMPUTEX,2018-06-05,2018-06-09,Computex 2018,semi_substrate;dc_cooling;optical,2017-12-07,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+SEMICON_WEST2018,SEMICON_WEST,2018-07-10,2018-07-12,SEMICON West 2018,semi_hbm;semi_substrate,2018-01-11,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+CN_NATIONAL2018,CN_NATIONAL,2018-10-01,2018-10-07,중국 국경절 연휴 2018,china_consumer,2018-04-04,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+INTERBATTERY2018,INTERBATTERY,2018-10-10,2018-10-12,InterBattery 2018,battery,2018-04-13,과거,하,"공개 일정(기억 기반 초안, 점검 필요)",당시 10월 개최
+ESMO2018,ESMO,2018-10-19,2018-10-23,ESMO 2018,new_drug,2018-04-22,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+JPM2019,JPM,2019-01-07,2019-01-10,JP모건 헬스케어 2019,new_drug;biosimilar,2018-07-11,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+CES2019,CES,2019-01-08,2019-01-11,CES 2019,robot,2018-07-12,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+SEMICON_KR2019,SEMICON_KR,2019-01-23,2019-01-25,SEMICON Korea 2019,semi_hbm;semi_substrate,2018-07-27,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+CN_SPRING2019,CN_SPRING,2019-02-05,2019-02-11,중국 춘절 연휴 2019,china_consumer,2018-08-09,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",춘절 당일~+6일
+OFC2019,OFC,2019-03-03,2019-03-07,OFC 2019,optical,2018-09-04,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+OCP2019,OCP,2019-03-14,2019-03-15,OCP 글로벌 서밋 2019,dc_cooling;power_grid;optical,2018-09-15,과거,하,"공개 일정(기억 기반 초안, 점검 필요)",당시 3월 개최
+GTC2019,GTC,2019-03-17,2019-03-21,NVIDIA GTC 2019,robot;power_grid;dc_cooling;semi_hbm;optical,2018-09-18,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+AACR2019,AACR,2019-03-29,2019-04-03,AACR 2019,new_drug,2018-09-30,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+SEOUL_MOBILITY2019,SEOUL_MOBILITY,2019-03-29,2019-04-07,서울모빌리티쇼(서울모터쇼) 2019,auto_parts,2018-09-30,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",서울모터쇼
+COMPUTEX2019,COMPUTEX,2019-05-28,2019-06-01,Computex 2019,semi_substrate;dc_cooling;optical,2018-11-29,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+ASCO2019,ASCO,2019-05-31,2019-06-04,ASCO 2019,new_drug,2018-12-02,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+BIO_USA2019,BIO_USA,2019-06-03,2019-06-06,BIO USA 2019,new_drug;biosimilar,2018-12-05,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+SEMICON_WEST2019,SEMICON_WEST,2019-07-09,2019-07-11,SEMICON West 2019,semi_hbm;semi_substrate,2019-01-10,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+IAA2019,IAA,2019-09-12,2019-09-22,IAA 모빌리티 2019,auto_parts,2019-03-16,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+ESMO2019,ESMO,2019-09-27,2019-10-01,ESMO 2019,new_drug,2019-03-31,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+CN_NATIONAL2019,CN_NATIONAL,2019-10-01,2019-10-07,중국 국경절 연휴 2019,china_consumer,2019-04-04,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+INTERBATTERY2019,INTERBATTERY,2019-10-09,2019-10-11,InterBattery 2019,battery,2019-04-12,과거,하,"공개 일정(기억 기반 초안, 점검 필요)",당시 10월 개최
+ADEX2019,ADEX,2019-10-15,2019-10-20,ADEX 서울 국제 항공우주·방위산업 전시회 2019,defense;aerospace,2019-04-18,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+CES2020,CES,2020-01-07,2020-01-10,CES 2020,robot,2019-07-11,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+JPM2020,JPM,2020-01-13,2020-01-16,JP모건 헬스케어 2020,new_drug;biosimilar,2019-07-17,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+CN_SPRING2020,CN_SPRING,2020-01-25,2020-01-31,중국 춘절 연휴 2020,china_consumer,2019-07-29,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",춘절 당일~+6일
+SEMICON_KR2020,SEMICON_KR,2020-02-05,2020-02-07,SEMICON Korea 2020,semi_hbm;semi_substrate,2019-08-09,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+OFC2020,OFC,2020-03-08,2020-03-12,OFC 2020,optical,2019-09-10,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+GTC2020,GTC,2020-03-23,2020-03-26,NVIDIA GTC 2020,robot;power_grid;dc_cooling;semi_hbm;optical,2019-09-25,과거,하,"공개 일정(기억 기반 초안, 점검 필요)","오프라인 취소, 키노트 5/14 온라인 → 날짜 확인 필요"
+AACR2020,AACR,2020-04-27,2020-04-28,AACR 2020,new_drug,2019-10-30,과거,하,"공개 일정(기억 기반 초안, 점검 필요)",온라인 1부
+OCP2020,OCP,2020-05-12,2020-05-15,OCP 글로벌 서밋 2020,dc_cooling;power_grid;optical,2019-11-14,과거,하,"공개 일정(기억 기반 초안, 점검 필요)",온라인
+ASCO2020,ASCO,2020-05-29,2020-05-31,ASCO 2020,new_drug,2019-12-01,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",온라인
+BIO_USA2020,BIO_USA,2020-06-08,2020-06-11,BIO USA 2020,new_drug;biosimilar,2019-12-11,과거,하,"공개 일정(기억 기반 초안, 점검 필요)",온라인
+SEMICON_WEST2020,SEMICON_WEST,2020-07-20,2020-07-23,SEMICON West 2020,semi_hbm;semi_substrate,2020-01-22,과거,하,"공개 일정(기억 기반 초안, 점검 필요)",온라인
+ESMO2020,ESMO,2020-09-19,2020-09-21,ESMO 2020,new_drug,2020-03-23,과거,하,"공개 일정(기억 기반 초안, 점검 필요)",온라인
+CN_NATIONAL2020,CN_NATIONAL,2020-10-01,2020-10-07,중국 국경절 연휴 2020,china_consumer,2020-04-04,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+INTERBATTERY2020,INTERBATTERY,2020-11-11,2020-11-13,InterBattery 2020,battery,2020-05-15,과거,하,"공개 일정(기억 기반 초안, 점검 필요)",
+CES2021,CES,2021-01-11,2021-01-14,CES 2021,robot,2020-07-15,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",온라인 개최
+JPM2021,JPM,2021-01-11,2021-01-14,JP모건 헬스케어 2021,new_drug;biosimilar,2020-07-15,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",온라인 개최
+SEMICON_KR2021,SEMICON_KR,2021-02-03,2021-02-05,SEMICON Korea 2021,semi_hbm;semi_substrate,2020-08-07,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+CN_SPRING2021,CN_SPRING,2021-02-12,2021-02-18,중국 춘절 연휴 2021,china_consumer,2020-08-16,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",춘절 당일~+6일
+AACR2021,AACR,2021-04-10,2021-04-15,AACR 2021,new_drug,2020-10-12,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",온라인
+GTC2021,GTC,2021-04-12,2021-04-16,NVIDIA GTC 2021,robot;power_grid;dc_cooling;semi_hbm;optical,2020-10-14,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",온라인 개최
+ASCO2021,ASCO,2021-06-04,2021-06-08,ASCO 2021,new_drug,2020-12-06,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+OFC2021,OFC,2021-06-06,2021-06-11,OFC 2021,optical,2020-12-08,과거,하,"공개 일정(기억 기반 초안, 점검 필요)",온라인
+INTERBATTERY2021,INTERBATTERY,2021-06-09,2021-06-11,InterBattery 2021,battery,2020-12-11,과거,하,"공개 일정(기억 기반 초안, 점검 필요)",
+BIO_USA2021,BIO_USA,2021-06-10,2021-06-18,BIO USA 2021,new_drug;biosimilar,2020-12-12,과거,하,"공개 일정(기억 기반 초안, 점검 필요)",온라인
+IAA2021,IAA,2021-09-07,2021-09-12,IAA 모빌리티 2021,auto_parts,2021-03-11,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+ESMO2021,ESMO,2021-09-16,2021-09-21,ESMO 2021,new_drug,2021-03-20,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",온라인
+CN_NATIONAL2021,CN_NATIONAL,2021-10-01,2021-10-07,중국 국경절 연휴 2021,china_consumer,2021-04-04,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+ADEX2021,ADEX,2021-10-19,2021-10-23,ADEX 서울 국제 항공우주·방위산업 전시회 2021,defense;aerospace,2021-04-22,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+NURI202110,NURI,2021-10-21,2021-10-21,누리호 발사 2021,aerospace,2021-09-21,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+OCP2021,OCP,2021-11-09,2021-11-10,OCP 글로벌 서밋 2021,dc_cooling;power_grid;optical,2021-05-13,과거,하,"공개 일정(기억 기반 초안, 점검 필요)",
+SEOUL_MOBILITY2021,SEOUL_MOBILITY,2021-11-26,2021-12-05,서울모빌리티쇼(서울모터쇼) 2021,auto_parts,2021-05-30,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",명칭 변경
+SEMICON_WEST2021,SEMICON_WEST,2021-12-07,2021-12-09,SEMICON West 2021,semi_hbm;semi_substrate,2021-06-10,과거,하,"공개 일정(기억 기반 초안, 점검 필요)",12월로 연기
+CES2022,CES,2022-01-05,2022-01-07,CES 2022,robot,2021-07-09,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+JPM2022,JPM,2022-01-10,2022-01-13,JP모건 헬스케어 2022,new_drug;biosimilar,2021-07-14,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+CN_SPRING2022,CN_SPRING,2022-02-01,2022-02-07,중국 춘절 연휴 2022,china_consumer,2021-08-05,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",춘절 당일~+6일
+SEMICON_KR2022,SEMICON_KR,2022-02-09,2022-02-11,SEMICON Korea 2022,semi_hbm;semi_substrate,2021-08-13,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+OFC2022,OFC,2022-03-06,2022-03-10,OFC 2022,optical,2021-09-07,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+INTERBATTERY2022,INTERBATTERY,2022-03-16,2022-03-18,InterBattery 2022,battery,2021-09-17,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+GTC2022,GTC,2022-03-21,2022-03-24,NVIDIA GTC 2022,robot;power_grid;dc_cooling;semi_hbm;optical,2021-09-22,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+AACR2022,AACR,2022-04-08,2022-04-13,AACR 2022,new_drug,2021-10-10,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+COMPUTEX2022,COMPUTEX,2022-05-24,2022-05-27,Computex 2022,semi_substrate;dc_cooling;optical,2021-11-25,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+ASCO2022,ASCO,2022-06-03,2022-06-07,ASCO 2022,new_drug,2021-12-05,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+BIO_USA2022,BIO_USA,2022-06-13,2022-06-16,BIO USA 2022,new_drug;biosimilar,2021-12-15,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+NURI202206,NURI,2022-06-21,2022-06-21,누리호 발사 2022,aerospace,2022-05-22,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+SEMICON_WEST2022,SEMICON_WEST,2022-07-12,2022-07-14,SEMICON West 2022,semi_hbm;semi_substrate,2022-01-13,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+ESMO2022,ESMO,2022-09-09,2022-09-13,ESMO 2022,new_drug,2022-03-13,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+CN_NATIONAL2022,CN_NATIONAL,2022-10-01,2022-10-07,중국 국경절 연휴 2022,china_consumer,2022-04-04,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+OCP2022,OCP,2022-10-18,2022-10-20,OCP 글로벌 서밋 2022,dc_cooling;power_grid;optical,2022-04-21,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+CES2023,CES,2023-01-05,2023-01-08,CES 2023,robot,2022-07-09,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+JPM2023,JPM,2023-01-09,2023-01-12,JP모건 헬스케어 2023,new_drug;biosimilar,2022-07-13,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+CN_SPRING2023,CN_SPRING,2023-01-22,2023-01-28,중국 춘절 연휴 2023,china_consumer,2022-07-26,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",춘절 당일~+6일
+SEMICON_KR2023,SEMICON_KR,2023-02-01,2023-02-03,SEMICON Korea 2023,semi_hbm;semi_substrate,2022-08-05,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+OFC2023,OFC,2023-03-05,2023-03-09,OFC 2023,optical,2022-09-06,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+INTERBATTERY2023,INTERBATTERY,2023-03-15,2023-03-17,InterBattery 2023,battery,2022-09-16,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+GTC2023,GTC,2023-03-20,2023-03-23,NVIDIA GTC 2023,robot;power_grid;dc_cooling;semi_hbm;optical,2022-09-21,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+SEOUL_MOBILITY2023,SEOUL_MOBILITY,2023-03-31,2023-04-09,서울모빌리티쇼(서울모터쇼) 2023,auto_parts,2022-10-02,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+AACR2023,AACR,2023-04-14,2023-04-19,AACR 2023,new_drug,2022-10-16,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+NURI202305,NURI,2023-05-25,2023-05-25,누리호 발사 2023,aerospace,2023-04-25,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+COMPUTEX2023,COMPUTEX,2023-05-30,2023-06-02,Computex 2023,semi_substrate;dc_cooling;optical,2022-12-01,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+ASCO2023,ASCO,2023-06-02,2023-06-06,ASCO 2023,new_drug,2022-12-04,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+BIO_USA2023,BIO_USA,2023-06-05,2023-06-08,BIO USA 2023,new_drug;biosimilar,2022-12-07,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+SEMICON_WEST2023,SEMICON_WEST,2023-07-11,2023-07-13,SEMICON West 2023,semi_hbm;semi_substrate,2023-01-12,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+IAA2023,IAA,2023-09-05,2023-09-10,IAA 모빌리티 2023,auto_parts,2023-03-09,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+CN_NATIONAL2023,CN_NATIONAL,2023-10-01,2023-10-07,중국 국경절 연휴 2023,china_consumer,2023-04-04,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+OCP2023,OCP,2023-10-17,2023-10-19,OCP 글로벌 서밋 2023,dc_cooling;power_grid;optical,2023-04-20,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+ADEX2023,ADEX,2023-10-17,2023-10-22,ADEX 서울 국제 항공우주·방위산업 전시회 2023,defense;aerospace,2023-04-20,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+ESMO2023,ESMO,2023-10-20,2023-10-24,ESMO 2023,new_drug,2023-04-23,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+JPM2024,JPM,2024-01-08,2024-01-11,JP모건 헬스케어 2024,new_drug;biosimilar,2023-07-12,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+CES2024,CES,2024-01-09,2024-01-12,CES 2024,robot,2023-07-13,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+SEMICON_KR2024,SEMICON_KR,2024-01-31,2024-02-02,SEMICON Korea 2024,semi_hbm;semi_substrate,2023-08-04,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+CN_SPRING2024,CN_SPRING,2024-02-10,2024-02-16,중국 춘절 연휴 2024,china_consumer,2023-08-14,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",춘절 당일~+6일
+INTERBATTERY2024,INTERBATTERY,2024-03-06,2024-03-08,InterBattery 2024,battery,2023-09-08,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+GTC2024,GTC,2024-03-18,2024-03-21,NVIDIA GTC 2024,robot;power_grid;dc_cooling;semi_hbm;optical,2023-09-20,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+OFC2024,OFC,2024-03-24,2024-03-28,OFC 2024,optical,2023-09-26,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+AACR2024,AACR,2024-04-05,2024-04-10,AACR 2024,new_drug,2023-10-08,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+ASCO2024,ASCO,2024-05-31,2024-06-04,ASCO 2024,new_drug,2023-12-03,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+BIO_USA2024,BIO_USA,2024-06-03,2024-06-06,BIO USA 2024,new_drug;biosimilar,2023-12-06,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+COMPUTEX2024,COMPUTEX,2024-06-04,2024-06-07,Computex 2024,semi_substrate;dc_cooling;optical,2023-12-07,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+SEMICON_WEST2024,SEMICON_WEST,2024-07-09,2024-07-11,SEMICON West 2024,semi_hbm;semi_substrate,2024-01-11,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+ESMO2024,ESMO,2024-09-13,2024-09-17,ESMO 2024,new_drug,2024-03-17,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+CN_NATIONAL2024,CN_NATIONAL,2024-10-01,2024-10-07,중국 국경절 연휴 2024,china_consumer,2024-04-04,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+OCP2024,OCP,2024-10-15,2024-10-17,OCP 글로벌 서밋 2024,dc_cooling;power_grid;optical,2024-04-18,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+CES2025,CES,2025-01-07,2025-01-10,CES 2025,robot,2024-07-11,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+JPM2025,JPM,2025-01-13,2025-01-16,JP모건 헬스케어 2025,new_drug;biosimilar,2024-07-17,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+CN_SPRING2025,CN_SPRING,2025-01-29,2025-02-04,중국 춘절 연휴 2025,china_consumer,2024-08-02,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",춘절 당일~+6일
+SEMICON_KR2025,SEMICON_KR,2025-02-19,2025-02-21,SEMICON Korea 2025,semi_hbm;semi_substrate,2024-08-23,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+INTERBATTERY2025,INTERBATTERY,2025-03-05,2025-03-07,InterBattery 2025,battery,2024-09-06,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+GTC2025,GTC,2025-03-17,2025-03-21,NVIDIA GTC 2025,robot;power_grid;dc_cooling;semi_hbm;optical,2024-09-18,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+OFC2025,OFC,2025-03-30,2025-04-03,OFC 2025,optical,2024-10-01,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+SEOUL_MOBILITY2025,SEOUL_MOBILITY,2025-04-04,2025-04-13,서울모빌리티쇼(서울모터쇼) 2025,auto_parts,2024-10-06,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+AACR2025,AACR,2025-04-25,2025-04-30,AACR 2025,new_drug,2024-10-27,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+COMPUTEX2025,COMPUTEX,2025-05-20,2025-05-23,Computex 2025,semi_substrate;dc_cooling;optical,2024-11-21,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+ASCO2025,ASCO,2025-05-30,2025-06-03,ASCO 2025,new_drug,2024-12-01,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+BIO_USA2025,BIO_USA,2025-06-16,2025-06-19,BIO USA 2025,new_drug;biosimilar,2024-12-18,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+IAA2025,IAA,2025-09-09,2025-09-14,IAA 모빌리티 2025,auto_parts,2025-03-13,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+CN_NATIONAL2025,CN_NATIONAL,2025-10-01,2025-10-07,중국 국경절 연휴 2025,china_consumer,2025-04-04,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+SEMICON_WEST2025,SEMICON_WEST,2025-10-07,2025-10-09,SEMICON West 2025,semi_hbm;semi_substrate,2025-04-10,과거,하,"공개 일정(기억 기반 초안, 점검 필요)",피닉스로 이전·10월 개최
+OCP2025,OCP,2025-10-13,2025-10-16,OCP 글로벌 서밋 2025,dc_cooling;power_grid;optical,2025-04-16,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+ESMO2025,ESMO,2025-10-17,2025-10-21,ESMO 2025,new_drug,2025-04-20,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+ADEX2025,ADEX,2025-10-20,2025-10-24,ADEX 서울 국제 항공우주·방위산업 전시회 2025,defense;aerospace,2025-04-23,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+NURI202511,NURI,2025-11-27,2025-11-27,누리호 발사 2025,aerospace,2025-10-28,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+CES2026,CES,2026-01-06,2026-01-09,CES 2026,robot,2025-07-10,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+JPM2026,JPM,2026-01-12,2026-01-15,JP모건 헬스케어 2026,new_drug;biosimilar,2025-07-16,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+SEMICON_KR2026,SEMICON_KR,2026-02-11,2026-02-13,SEMICON Korea 2026,semi_hbm;semi_substrate,2025-08-15,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+CN_SPRING2026,CN_SPRING,2026-02-17,2026-02-23,중국 춘절 연휴 2026,china_consumer,2025-08-21,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",춘절 당일~+6일
+INTERBATTERY2026,INTERBATTERY,2026-03-11,2026-03-13,InterBattery 2026,battery,2025-09-12,과거,하,"공개 일정(기억 기반 초안, 점검 필요)",
+OFC2026,OFC,2026-03-15,2026-03-19,OFC 2026,optical,2025-09-16,과거,하,"공개 일정(기억 기반 초안, 점검 필요)",
+GTC2026,GTC,2026-03-16,2026-03-19,NVIDIA GTC 2026,robot;power_grid;dc_cooling;semi_hbm;optical,2025-09-17,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+AACR2026,AACR,2026-04-17,2026-04-22,AACR 2026,new_drug,2025-10-19,과거,하,"공개 일정(기억 기반 초안, 점검 필요)",
+ASCO2026,ASCO,2026-05-29,2026-06-02,ASCO 2026,new_drug,2025-11-30,과거,상,"공개 일정(기억 기반 초안, 점검 필요)",
+COMPUTEX2026,COMPUTEX,2026-06-02,2026-06-05,Computex 2026,semi_substrate;dc_cooling;optical,2025-12-04,과거,중,"공개 일정(기억 기반 초안, 점검 필요)",
+BIO_USA2026,BIO_USA,2026-06-22,2026-06-25,BIO USA 2026,new_drug;biosimilar,2025-12-24,과거,하,"공개 일정(기억 기반 초안, 점검 필요)",
+DIST_ENERGY_ACT,DIST_ENERGY_ACT,2026-12-16,2026-12-16,분산에너지법 개정 시행,power_grid,2026-12-15,확정,상,모닝브리핑 12/15 캘린더,announce_date는 브리핑 기록일(실제 공지일 아님)
+NUCLEAR_DELIBERATION,NUCLEAR_DELIBERATION,2026-12-17,2026-12-17,2040년 원전 비중 공론화 권고안,nuclear,2026-12-15,확정,상,모닝브리핑 12/15 캘린더,announce_date는 브리핑 기록일(실제 공지일 아님)
+MU_EARNINGS_2026Q4,MU_EARNINGS,2026-12-18,2026-12-18,마이크론 실적,semi_hbm,2026-12-15,확정,상,모닝브리핑 12/15 캘린더,announce_date는 브리핑 기록일(실제 공지일 아님)
+US_EXPORT_DEFERRAL_END,US_EXPORT_DEFERRAL_END,2026-12-21,2026-12-21,미 수출통제 기존 선적 유예 종료,semi_hbm,2026-12-15,확정,상,모닝브리핑 12/15 캘린더,announce_date는 브리핑 기록일(실제 공지일 아님)
+PJM_AUCTION,PJM_AUCTION,2026-12-22,2026-12-22,미 PJM 용량시장 경매 결과,power_grid,2026-12-15,확정,상,모닝브리핑 12/15 캘린더,announce_date는 브리핑 기록일(실제 공지일 아님)
+US_GRID_SECURITY_RULE,US_GRID_SECURITY_RULE,2026-12-24,2026-12-24,미 전력망 안보 행정명령 후속 규정 시한,power_grid,2026-12-15,확정,상,모닝브리핑 12/15 캘린더,announce_date는 브리핑 기록일(실제 공지일 아님)
+CN_ROBOT_EXPORT_LICENSE,CN_ROBOT_EXPORT_LICENSE,2026-12-29,2026-12-29,中 로봇·관절 모듈 수출 허가제 시행,robot,2026-12-15,확정,상,모닝브리핑 12/15 캘린더,announce_date는 브리핑 기록일(실제 공지일 아님)
+SEC_DISCLOSURE_MANDATE,SEC_DISCLOSURE_MANDATE,2027-01-01,2027-01-01,상장사 정보보호 공시 의무화,security,2026-12-15,확정,상,모닝브리핑 12/15 정책 체크,announce_date는 브리핑 기록일(실제 공지일 아님)
+CES2027,CES,2027-01-06,2027-01-09,CES 2027,robot,2026-12-15,확정,상,모닝브리핑 12/15 캘린더,announce_date는 브리핑 기록일(실제 공지일 아님)
+CN_BATTERY_EXPORT_CTRL,CN_BATTERY_EXPORT_CTRL,2027-01-10,2027-01-10,中 2차전지 소재 수출통제 유예 만료,battery,2026-12-15,확정,상,모닝브리핑 12/15 캘린더,announce_date는 브리핑 기록일(실제 공지일 아님)
+JPM2027,JPM,2027-01-11,2027-01-14,JP모건 헬스케어 콘퍼런스,new_drug;biosimilar,2026-12-15,확정,상,모닝브리핑 12/15 캘린더,announce_date는 브리핑 기록일(실제 공지일 아님)
+PHOTONICS_WEST2027,PHOTONICS_WEST,2027-01-30,2027-02-04,SPIE 포토닉스 웨스트,optical,2026-12-15,확정,상,모닝브리핑 12/15 캘린더,announce_date는 브리핑 기록일(실제 공지일 아님)
+EU_BATTERY_PASSPORT,EU_BATTERY_PASSPORT,2027-02-01,2027-02-01,EU 배터리 여권(2월 중 일자 미정),battery,2026-12-15,월만 확정,상,모닝브리핑 12/15 정책 체크,announce_date는 브리핑 기록일(실제 공지일 아님)
+SEMICON_KR2027,SEMICON_KR,2027-02-17,2027-02-19,SEMICON Korea 2027,semi_hbm;semi_substrate,2026-12-15,확정,상,모닝브리핑 12/15 로드맵,announce_date는 브리핑 기록일(실제 공지일 아님)
+AIDC_ACT,AIDC_ACT,2027-03-01,2027-03-01,AI 데이터센터 특별법 시행(3월 중 일자 미정),dc_cooling,2026-12-15,월만 확정,상,모닝브리핑 12/15 정책 체크,announce_date는 브리핑 기록일(실제 공지일 아님)
+INTERBATTERY2027,INTERBATTERY,2027-03-10,2027-03-12,InterBattery 2027,battery,2026-12-15,확정,상,모닝브리핑 12/15 로드맵,announce_date는 브리핑 기록일(실제 공지일 아님)
+GTC2027,GTC,2027-03-14,2027-03-18,NVIDIA GTC 2027,robot;power_grid;dc_cooling;semi_hbm;optical,2026-12-15,확정,상,모닝브리핑 12/15 로드맵,announce_date는 브리핑 기록일(실제 공지일 아님)
+BIOKOREA2027,BIO_KOREA,2027-04-28,2027-04-30,BIO KOREA 2027,new_drug;biosimilar,2026-12-15,확정,상,모닝브리핑 12/15 로드맵,announce_date는 브리핑 기록일(실제 공지일 아님)
+OCP2027,OCP,2027-10-15,2027-10-15,OCP 글로벌 서밋,dc_cooling;power_grid;optical,2026-12-15,예상,상,모닝브리핑 12/15 로드맵,announce_date는 브리핑 기록일(실제 공지일 아님)

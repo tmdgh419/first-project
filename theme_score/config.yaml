@@ -1,0 +1,31 @@
+# 기간·기준값·가중치 (모두 시작값. 조정은 보정 구간에서만)
+period:
+  start: "2018-01-01"
+  end: null            # null = 실행일 전 거래일
+splits:                # 명세서 8.1
+  calib: ["2018-01-01", "2023-12-31"]
+  valid: ["2024-01-01", "2025-06-30"]
+  test:  ["2025-07-01", null]
+
+search:
+  api_url: "https://naverapihub.apigw.ntruss.com/search-trend/v1/search"
+  reference_keyword: "코스피"   # 명세서 4.3 기준 주제어
+  chunk_months: 12             # 한 요청 기간
+  overlap_months: 1            # 구간 겹침(연결 비율 점검용)
+  zero_floor: 0.0001           # 0 값 로그 변환 전 더하는 값 (보고서에 기록)
+  weekdays_only: true          # 주말 제외 후 거래일 기준으로 계산
+  daily_call_limit: 50000      # API HUB 한도(사용자 확인 2026-12-16)
+  attention:                   # 테마 관심도 = 검색어별 '과거 기준값 대비 배수'의 중앙값 (사용자 승인 2026-12-16)
+    base_window: 250           # 기준값 = 당일 제외 과거 250거래일 중앙값
+    base_min_periods: 60
+    min_nonzero_share: 0.8     # 과거 250거래일 중 0이 아닌 날이 80% 이상인 검색어만 사용(신조어 배수 폭주 방지)
+    min_keywords: 3            # 쓸 수 있는 검색어가 3개 미만이면 결측
+    level_window: 60           # attn_level = 오늘 ÷ 최근 60거래일 최댓값
+    speed_short: 5             # attn_speed = 5일 평균 ÷ 20일 평균
+    speed_long: 20
+
+score:
+  weights: {evidence: 0.5, persistence: 0.5}
+  min_nonmissing_share: 0.5
+cost:
+  round_trip: 0.005
