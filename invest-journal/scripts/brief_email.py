@@ -47,8 +47,8 @@ def load(d, name):
 def th(cells, aligns):
     return "<tr>" + "".join(
         f'<th style="background:{HEAD};padding:6px 8px;{BD}'
-        f'font-size:12px;color:#374151;text-align:{a};white-space:nowrap">{e(c)}</th>'
-        for c, a in zip(cells, aligns)) + "</tr>"
+        f'font-size:12px;color:#374151;text-align:{a};white-space:nowrap" align="{a}">{e(c)}</th>'
+        for c, a in zip(cells, aligns)) + "</tr>\n"
 
 
 def td(v, align="left", color=None, bold=False, nowrap=True):
@@ -59,7 +59,7 @@ def td(v, align="left", color=None, bold=False, nowrap=True):
         st += "font-weight:bold;"
     if nowrap:
         st += "white-space:nowrap;"
-    return f'<td style="{st}">{v}</td>'
+    return f'<td align="{align}" style="{st}">{v}</td>'
 
 
 def table(rows_html):
@@ -169,7 +169,7 @@ def build(d, page, xlsx, attached=False):
             + td(pct(it["등락률"]), "right", col(it["등락률"]), True) \
             + td(pct(it["평단대비"], 1), "right", col(it["평단대비"])) \
             + td(man(it["일손익_만원"]), "right", col(it["일손익_만원"]), True) \
-            + td(e(it.get("원인", "")), nowrap=False) + "</tr>"
+            + td(e(it.get("원인", "")), nowrap=False) + "</tr>\n"
 
     # 기여도 상·하위 5
     srt = sorted(hold, key=lambda h: h["일손익_만원"], reverse=True)
@@ -185,7 +185,7 @@ def build(d, page, xlsx, attached=False):
         crow += "<tr>" + td(f"{e(a['종목명'])} <span style='color:{MUTE};font-size:11px'>{pct(a['등락률'])}</span>") \
             + td(man(a["일손익_만원"]), "right", col(a["일손익_만원"]), True) + td(bar(a)) \
             + td(f"{e(b['종목명'])} <span style='color:{MUTE};font-size:11px'>{pct(b['등락률'])}</span>") \
-            + td(man(b["일손익_만원"]), "right", col(b["일손익_만원"]), True) + td(bar(b)) + "</tr>"
+            + td(man(b["일손익_만원"]), "right", col(b["일손익_만원"]), True) + td(bar(b)) + "</tr>\n"
 
     # 종목 코멘트: 종목별 카드(헤더 + 라벨 행). Outlook 호환 위해 p·table만 사용
     def para(lines, bold_last=False):
@@ -239,22 +239,22 @@ def build(d, page, xlsx, attached=False):
                   f'<p style="margin:0;font-size:6px;line-height:6px">&nbsp;</p>')
 
     # 대응
-    arow = th(["구분", "종목", "내용"], ["left", "left", "left"])
+    arow = th(["구분", "종목", "내용"], ["center", "center", "left"])
     for a in actions:
-        arow += "<tr>" + td(f"<b>{e(a['구분'])}</b>") + td(e(a["종목"])) + td(e(a["내용"]), nowrap=False) + "</tr>"
+        arow += "<tr>" + td(f"<b>{e(a['구분'])}</b>", "center") + td(e(a["종목"]), "center") + td(e(a["내용"]), nowrap=False) + "</tr>\n"
 
     # 일정
     import datetime as _dt
     today = d[:4] + "-" + d[4:6] + "-" + d[6:]
     left = lambda iso: (_dt.date.fromisoformat(iso) - _dt.date.fromisoformat(today)).days
-    srow = th(["날짜", "남은 기간", "종목", "내용"], ["left", "left", "left", "left"])
+    srow = th(["날짜", "남은 기간", "종목", "내용"], ["center", "center", "center", "left"])
     for s in sched:
-        srow += "<tr>" + td(e(kdate(s["날짜"]))) + td(f"{left(s['날짜'])}일 뒤", color=MUTE) + td(e(s["종목"])) \
-            + td(e(s["일정"]), nowrap=False) + "</tr>"
+        srow += "<tr>" + td(e(kdate(s["날짜"])), "center") + td(f"{left(s['날짜'])}일 뒤", "center", MUTE) + td(e(s["종목"]), "center") \
+            + td(e(s["일정"]), nowrap=False) + "</tr>\n"
 
     # 펀드 확약 해제(입력/펀드_확약_내용_정리_*.xlsx → data/lockup.json)
     price = {h["종목명"]: h.get("종가") for h in hold}
-    lrows = th(["팔 수 있는 날", "남은 기간", "종목", "확약 내용", "펀드별 수량"], ["left", "left", "left", "left", "left"])
+    lrows = th(["팔 수 있는 날", "남은 기간", "종목", "확약 내용", "펀드별 수량"], ["center", "center", "center", "left", "left"])
     lk = lockup.upcoming(today, 60)
     for x in lk:
         sent = (f"{kdate(x['상장일'])} 상장 때 {x['기간']} 의무보유확약을 걸고 공모가 {won(x['공모가'])}에 받은 주식 "
@@ -264,8 +264,8 @@ def build(d, page, xlsx, attached=False):
             r = cp / x["공모가"] * 100 - 100
             sent += f" 오늘 종가는 {won(cp)}으로 공모가보다 {abs(r):.0f}% {'높다' if r >= 0 else '낮다'}."
         per = "<br>".join(f"{lockup.FUND_NAME[f]} {q:,}주" for f, q in x["펀드별수량"].items())
-        lrows += "<tr>" + td(e(kdate(x["해제일"]))) + td(f"{x['남은일수']}일 뒤", color=MUTE) \
-            + td(f"<b>{e(x['종목'])}</b>") + td(e(sent), nowrap=False) + td(per) + "</tr>"
+        lrows += "<tr>" + td(e(kdate(x["해제일"])), "center") + td(f"{x['남은일수']}일 뒤", "center", MUTE) \
+            + td(f"<b>{e(x['종목'])}</b>", "center") + td(e(sent), nowrap=False) + td(per) + "</tr>\n"
     lock_html = (h2("펀드 확약 해제 일정 (앞으로 60일)") + table(lrows)) if lk else ""
 
     bullets = lambda xs: "".join(f'<p style="margin:2px 0;font-size:13px;line-height:21px">• {e(x)}</p>' for x in xs)
@@ -330,6 +330,7 @@ def main():
     a = ap.parse_args()
     subject, body, txt = build(a.date, a.page, a.xlsx, a.attached)
     out = ROOT / "data/brief/out" / a.date
+    body = re.sub(r"(</tr>|</table>|</h3>)(?!\n)", r"\1\n", body)  # 줄 단위로 읽고 넘길 수 있게(스타일은 건드리지 않는다)
     (out / "email.html").write_text(body, encoding="utf-8")
     (out / "email.txt").write_text(txt, encoding="utf-8")
     (out / "email_subject.txt").write_text(subject, encoding="utf-8")
