@@ -276,6 +276,12 @@ def build(d, page, xlsx, attached=False):
     if xlsx:
         links += (" · " if links else "") + f'<a href="{e(xlsx)}" style="color:#2563eb">투자일지 엑셀</a>'
 
+    # 관심 종목 메모(입력/관심메모.md → email.json interest[{항목, 확인}]): 사용자가 수시로 전달한 종목·이슈의 오늘 확인 결과
+    irows = th(["항목", "오늘 확인 결과"], ["center", "left"])
+    for x in plain.get("interest") or []:
+        irows += "<tr>" + td(f"<b>{e(x.get('항목', ''))}</b>", "center", nowrap=False) + td(e(x.get("확인", "")), nowrap=False) + "</tr>\n"
+    int_html = (h2("관심 종목 메모 점검") + table(irows)) if plain.get("interest") else ""
+
     # House View: 모닝브리핑·투자운용본부 회의 자료를 근거로 쓴 결론 및 제언 (메일 맨 끝)
     hv = plain.get("house_view") or {}
     hv_html = ""
@@ -308,6 +314,7 @@ def build(d, page, xlsx, attached=False):
 {h2('대응 방안')}{table(arow)}
 {(h2('시장') + bullets(market)) if market else ''}
 {lock_html}
+{int_html}
 {h2('다가오는 시장 일정')}{table(srow)}
 {hv_html}
 <div style="margin-top:18px;font-size:13px">{links}</div>
