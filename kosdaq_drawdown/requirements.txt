@@ -1,0 +1,11 @@
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.5
+shap>=0.46
+statsmodels>=0.14
+scipy>=1.13
+matplotlib>=3.9
+openpyxl>=3.1
+requests>=2.32
+pykrx>=1.0
+python-docx>=1.1
