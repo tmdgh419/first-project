@@ -202,6 +202,37 @@ def ecos_data():
     save_once(pd.DataFrame(chosen), C.RAW / "ecos_codes_used.csv")
 
 
+def ecos_stock():
+    """ECOS 802Y001 주식시장(일): 코스닥 지수, 코스닥 거래대금(억원), 코스닥 외국인 순매수(억원)."""
+    out = C.RAW / "ecos_kosdaq_market_daily.csv"
+    if out.exists():
+        print(f"[건너뜀] {out.name}")
+        return
+    il, _ = ecos_get("StatisticItemList", "802Y001", start=1, end=200)
+    save_once(pd.DataFrame(il), C.RAW / "ecos_802Y001_item_list.csv")
+    names = {r["ITEM_CODE"]: r["ITEM_NAME"] for r in il}
+    targets = {"kosdaq_ecos": "0089000", "kosdaq_value": "0091000", "foreign_netbuy": "0113000"}
+    for v, code in targets.items():
+        print(v, code, names[code])
+    s, e = C.RAW_START.replace("-", ""), "20261218"   # 종속변수 계산을 위해 12월 18일까지 받는다
+    frames = []
+    for v, code in targets.items():
+        got, startn = [], 1
+        while True:
+            rows, total = ecos_get("StatisticSearch", "802Y001", "D", s, e, code, start=startn, end=startn + 9999)
+            got += rows
+            startn += 10000
+            if startn > total:
+                break
+        d = pd.DataFrame(got)[["TIME", "DATA_VALUE"]]
+        d.columns = ["date", v]
+        d["date"] = pd.to_datetime(d["date"], format="%Y%m%d").dt.strftime("%Y-%m-%d")
+        d[v] = pd.to_numeric(d[v], errors="coerce")
+        frames.append(d.set_index("date"))
+        time.sleep(0.5)
+    save_once(pd.concat(frames, axis=1).sort_index().reset_index(), out)
+
+
 # ---------------------------------------------------------------------------
 # KRX(pykrx): 로그인 정보가 있을 때만 시도
 # ---------------------------------------------------------------------------
@@ -219,7 +250,7 @@ if __name__ == "__main__":
     load_env()
     C.RAW.mkdir(parents=True, exist_ok=True)
     jobs = dict(naver_kosdaq=naver_kosdaq, naver_investor=naver_investor,
-                ecos_codes=ecos_codes, ecos_data=ecos_data, krx=krx)
+                ecos_codes=ecos_codes, ecos_data=ecos_data, ecos_stock=ecos_stock, krx=krx)
     for name in sys.argv[1:] or ["naver_kosdaq", "naver_investor"]:
         print(f"== {name} ({TODAY})")
         jobs[name]()
