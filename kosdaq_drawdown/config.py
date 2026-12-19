@@ -26,8 +26,10 @@ SEED = 42
 # 기간
 # ---------------------------------------------------------------------------
 RAW_START = "2008-07-01"          # 원자료 시작일(변수 계산용 여유 기간 포함)
-RAW_END = "2026-11-30"            # 원자료 종료일
-SAMPLE_START = "2009-01-01"       # 분석 표본 시작: 이 날짜 이후 첫 주
+RAW_END = "2026-12-18"            # 원자료 종료일. 명세는 2026-11-30이지만 11월 주의 종속변수(20거래일 앞)를
+                                  # 계산하려고 12월 18일까지 쓴다(사용자 확인 필요 사항으로 기록).
+SAMPLE_START = "2009-01-01"       # 명세상 분석 표본 시작. VKOSPI(KRX Open API)와 신용융자 잔고(FreeSIS)가
+                                  # 2010-01-04부터만 있으므로, 실제 표본은 모든 설명변수가 계산되는 첫 주부터 시작한다.
 TEST_START = "2022-01-01"         # 시험 구간 시작: 이 날짜 이후 첫 주
 
 # ---------------------------------------------------------------------------
@@ -69,19 +71,21 @@ CV_GAP_WEEKS = 4                  # 평가 블록 앞뒤로 학습에서 뺄 주
 # ---------------------------------------------------------------------------
 # 모형 설정(격자는 명세서 7.3에 고정)
 # ---------------------------------------------------------------------------
-LOGIT_FIXED = dict(            # M1, M2: 벌점 없는 로지스틱 회귀
-    penalty=None, solver="lbfgs", max_iter=5000, tol=1e-8, fit_intercept=True,
+# scikit-learn 1.10부터 로지스틱 회귀는 penalty·C 대신 alpha(= 1/C, 벌점 세기)와 l1_ratio(L1 비중)를 쓴다.
+LOGIT_FIXED = dict(            # M1, M2: 벌점 없는 로지스틱 회귀(alpha = 0)
+    alpha=0.0, l1_ratio=0.0, solver="lbfgs", max_iter=5000, tol=1e-8, fit_intercept=True,
 )
-LASSO_FIXED = dict(            # M3: 라쏘 로지스틱 회귀
-    penalty="l1", solver="liblinear", max_iter=5000, tol=1e-8,
-    fit_intercept=True, intercept_scaling=1.0,
+LASSO_FIXED = dict(            # M3: 라쏘 로지스틱 회귀(l1_ratio = 1은 순수 L1 벌점). 절편에는 벌점을 주지 않는다.
+    l1_ratio=1.0, solver="newton-cd-gram", max_iter=5000, tol=1e-8, fit_intercept=True,
 )
-LASSO_GRID = {"C": [0.01, 0.03, 0.1, 0.3, 1, 3]}
+LASSO_GRID = {"C": [0.01, 0.03, 0.1, 0.3, 1, 3]}   # 명세의 C 격자. 모형에는 alpha = 1/C로 넣는다.
 
 RF_FIXED = dict(               # M4: 랜덤포레스트
     n_estimators=500, criterion="gini", bootstrap=True, min_samples_split=2,
-    max_samples=None, class_weight=None, n_jobs=-1,
+    max_samples=None, class_weight=None, n_jobs=1,
 )
+# 병렬 처리는 재추정 시점 단위로 한다(결과에는 영향이 없다). -1은 모든 CPU 코어를 쓴다는 뜻이다.
+N_JOBS = -1
 RF_GRID = {
     "max_depth": [2, 3, 5],
     "max_features": ["sqrt", 0.5],
@@ -89,7 +93,7 @@ RF_GRID = {
 }
 
 GB_FIXED = dict(               # M5: 그래디언트 부스팅
-    loss="log_loss", subsample=0.8, criterion="friedman_mse",
+    loss="log_loss", subsample=0.8,           # criterion은 scikit-learn 1.10에서 효과가 없어져(friedman_mse 고정) 넣지 않는다
     min_samples_split=2, min_samples_leaf=1, max_features=None,
 )
 GB_GRID = {

@@ -5,7 +5,9 @@
 | 파일 | 내용 | 출처 | 수집 방법 | 받은 날짜 | 기간 | 비고 |
 |---|---|---|---|---|---|---|
 | `naver_kosdaq_daily.csv` | 코스닥 지수 일별 시가·고가·저가·종가 | KRX 산출, 네이버 증권 재배포(`m.stock.naver.com/api/index/KOSDAQ/price`) | `s01_collect.py naver_kosdaq` | 2026-12-19 | 2008-07-01 ~ 2026-11-30, 4,542거래일 | pykrx는 KRX 로그인 요구로 실패했다. 사용자 파일의 코스닥 종가와 겹치는 4,398일 모두 차이가 0.0001% 미만이다. |
-| `naver_kosdaq_investor_netbuy.csv` | 코스닥 투자자별(개인·외국인·기관) 순매수 금액(억원) | 네이버 증권(`m.stock.naver.com/api/index/KOSDAQ/trend`) | `s01_collect.py naver_investor` | 2026-12-19 | 2008-07-01 ~ 2026-11-30 | 사용자 업로드 KRX 파일(십억원 단위, 2010년부터)과 겹치는 기간을 대조한다. |
+| `ecos_kosdaq_market_daily.csv` | 코스닥 지수(`kosdaq_ecos`), 코스닥시장 거래대금(`kosdaq_value`, 억원), 외국인 순매수(코스닥시장)(`foreign_netbuy`, 억원) | 한국은행 ECOS `StatisticSearch`, 통계표 802Y001 | `s01_collect.py ecos_stock` | 2026-12-19 | 2008-07-01 ~ 2026-12-18, 4,556거래일, 결측 0 | 분석의 거래일 달력과 코스닥 종가, 거래대금, 외국인 순매수는 이 파일을 쓴다. 2026-12-18 외국인 순매수는 ECOS 740억원, KRX CSV 79.0십억원으로 집계 기준에 따라 조금 다르다. |
+| `ecos_802Y001_item_list.csv` | 주식시장(일) 항목 목록 | 한국은행 ECOS `StatisticItemList` | `s01_collect.py ecos_stock` | 2026-12-19 | - | 코드 확인용 |
+| `krx_vkospi_daily.csv` | VKOSPI("코스피 200 변동성지수") 일별 시가·고가·저가·종가 | KRX Open API 파생상품지수 일별시세(`data-dbg.krx.co.kr/svc/apis/idx/drvprod_dd_trd`) | `s01_collect.py krx_vkospi` | 2026-12-19 | 2010-01-04 ~ 2026-12-18, 4,176거래일, 결측 0 | API 키는 `.env`의 `KRX_API_KEY`에 둔다. 이 API는 2010-01-04부터 자료를 준다. 2019-04-10 종가 30.40(고가 30.41)은 시가 12.91, 다음 날 종가 12.29에 비해 홀로 튀는 값이라 오류로 보이나 고치지 않았다(주별 표본에 들어가지 않는 수요일). |
 | `ecos_statistic_table_list.csv` | ECOS 통계표 목록 | 한국은행 ECOS `StatisticTableList` | `s01_collect.py ecos_codes` | 2026-12-19 | - | 코드 확인용 |
 | `ecos_statistic_item_list.csv` | 시장금리(일별)·대원화환율(일별) 항목 목록 | 한국은행 ECOS `StatisticItemList` | `s01_collect.py ecos_codes` | 2026-12-19 | - | 코드 확인용 |
 | `ecos_rates_fx_daily.csv` | 국고채 3년·10년, 회사채 3년 AA-, CD 91일물, 원/달러 매매기준율 | 한국은행 ECOS `StatisticSearch` | `s01_collect.py ecos_data` | 2026-12-19 | 2008-07-01 ~ 2026-11-30, 4,560일, 결측 0 | 아래 코드표 참고 |
@@ -24,10 +26,25 @@
 | cd91 | 817Y002 | 1.3.2.1. 시장금리(일별) | 010502000 | CD(91일) |
 | usdkrw | 731Y001 | 3.1.1.1. 주요국 통화의 대원화환율 | 0000001 | 원/미국달러(매매기준율) |
 
-## 아직 없는 자료
+## ECOS 802Y001 코드표(조회로 확인한 값)
 
-| 자료 | 상태 |
-|---|---|
-| VKOSPI 일별 종가 | pykrx 실패(KRX 로그인 필요), 네이버에 없음. 사용자 수동 다운로드 필요 |
-| 코스닥 일별 거래대금 | pykrx 실패, 네이버는 당일 값만 제공. 사용자 수동 다운로드 필요 |
-| 코스닥 신용융자 잔고 2008-07 ~ 2009-12 | 업로드 파일이 2010-01-04부터 시작. 추가 다운로드 필요 |
+| 변수 | 통계표 코드 | 통계표 이름 | 항목 코드 | 항목 이름 |
+|---|---|---|---|---|
+| kosdaq_ecos | 802Y001 | 1.5.1.1. 주식시장(일) | 0089000 | KOSDAQ지수 |
+| kosdaq_value | 802Y001 | 1.5.1.1. 주식시장(일) | 0091000 | 거래대금(코스닥시장) |
+| foreign_netbuy | 802Y001 | 1.5.1.1. 주식시장(일) | 0113000 | 외국인 순매수(코스닥시장) |
+
+## 명세와 다른 점(사용자 확인 필요)
+
+| 항목 | 명세 | 실제 | 이유 |
+|---|---|---|---|
+| 코스닥 지수·거래대금·외국인 순매수 출처 | KRX `pykrx` | 한국은행 ECOS 802Y001 | pykrx가 KRX 로그인을 요구해 실패했다. ECOS 코스닥 지수는 네이버(KRX 산출) 값과 일치한다. |
+| VKOSPI 출처 | KRX `pykrx` 또는 수동 CSV | KRX Open API | 같은 KRX 자료를 공식 API로 받았다. |
+| 원자료 끝 | 2026-11-30 | 코스닥 지수 2026-12-18 | 11월 주의 종속변수(이후 20거래일)를 계산하려면 12월 자료가 필요하다. 금리·환율은 2026-11-30까지다. |
+| 표본 시작 | 2009년 1월 첫 금요일 | 2010-02-05 | VKOSPI(KRX Open API)와 신용융자 잔고(FreeSIS)가 2010-01-04부터만 있다. 20거래일 변화율 계산에 4주가 더 필요하다. |
+
+## 쓰지 않는 파일
+
+- `naver_kosdaq_daily.csv`: ECOS 코스닥 지수와 값을 대조하는 데만 썼다.
+- `user_upload/krx_investor_netbuy/*.csv`: 거래대금 합계가 없어 ECOS 802Y001로 바꿨다. 단위 확인 기록은 위 표에 있다.
+- `_partial_naver_investor.csv`: 중단된 네이버 수집의 중간 파일이다. 쓰지 않으며 저장소에 올리지 않는다.

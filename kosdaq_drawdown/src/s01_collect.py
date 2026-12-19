@@ -234,6 +234,61 @@ def ecos_stock():
 
 
 # ---------------------------------------------------------------------------
+# KRX Open API: 파생상품지수 시세정보(drvprod_dd_trd)에서 VKOSPI(코스피 200 변동성지수)
+# API 명세상 2010-01-04 자료부터 제공된다.
+# ---------------------------------------------------------------------------
+def krx_vkospi():
+    """KRX Open API 파생상품지수 일별시세(drvprod_dd_trd)에서 VKOSPI를 거래일마다 받는다.
+    중간 결과는 _partial 파일에 쌓아 두어, 끊겨도 이어서 받는다. 요청 4개를 동시에 보낸다."""
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    out = C.RAW / "krx_vkospi_daily.csv"
+    part = C.RAW / "_partial_krx_vkospi.csv"
+    if out.exists():
+        print(f"[건너뜀] {out.name}")
+        return
+    key = os.environ["KRX_API_KEY"]
+    days = pd.read_csv(C.RAW / "ecos_kosdaq_market_daily.csv")["date"]
+    days = [d.replace("-", "") for d in days[days >= "2010-01-04"].tolist()]
+    cols = ["BAS_DD", "IDX_CLSS", "IDX_NM", "CLSPRC_IDX", "OPNPRC_IDX", "HGPRC_IDX", "LWPRC_IDX"]
+    done = set(pd.read_csv(part, dtype=str)["BAS_DD"]) if part.exists() else set()
+    todo = [d for d in days if d not in done]
+    print(f"남은 거래일 {len(todo)}개", flush=True)
+    lock = threading.Lock()
+    f = open(part, "a", encoding="utf-8")
+    if not done:
+        f.write(",".join(cols) + "\n")
+
+    def fetch(biz):
+        url = f"https://data-dbg.krx.co.kr/svc/apis/idx/drvprod_dd_trd?basDd={biz}"
+        for attempt in range(6):
+            try:
+                rows = requests.get(url, headers={**HEADERS, "AUTH_KEY": key}, timeout=30).json()["OutBlock_1"]
+                break
+            except Exception:
+                time.sleep(3 * (attempt + 1))
+        else:
+            raise RuntimeError(f"수집 실패: {biz}")
+        hit = [r for r in rows if r["IDX_NM"] == "코스피 200 변동성지수"]
+        line = (",".join(str(hit[0].get(c, "")).replace(",", "") for c in cols) if hit
+                else f"{biz},,,,,,")              # 해당 일자에 값이 없으면 결측으로 남긴다
+        with lock:
+            f.write(line + "\n")
+            f.flush()
+        return biz
+
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        for i, biz in enumerate(ex.map(fetch, todo)):
+            if i % 250 == 0:
+                print(biz, flush=True)
+    f.close()
+    df = pd.read_csv(part, dtype=str).drop_duplicates("BAS_DD").sort_values("BAS_DD")
+    assert set(df["BAS_DD"]) >= set(days), "받지 못한 거래일이 있다"
+    if save_once(df, out):
+        part.unlink()
+
+
+# ---------------------------------------------------------------------------
 # KRX(pykrx): 로그인 정보가 있을 때만 시도
 # ---------------------------------------------------------------------------
 def krx():
@@ -250,7 +305,7 @@ if __name__ == "__main__":
     load_env()
     C.RAW.mkdir(parents=True, exist_ok=True)
     jobs = dict(naver_kosdaq=naver_kosdaq, naver_investor=naver_investor,
-                ecos_codes=ecos_codes, ecos_data=ecos_data, ecos_stock=ecos_stock, krx=krx)
+                ecos_codes=ecos_codes, ecos_data=ecos_data, ecos_stock=ecos_stock, krx_vkospi=krx_vkospi, krx=krx)
     for name in sys.argv[1:] or ["naver_kosdaq", "naver_investor"]:
         print(f"== {name} ({TODAY})")
         jobs[name]()
