@@ -202,6 +202,9 @@ def build(d, page, xlsx, attached=False):
 
     cards = ""
     for it in issues:
+        # 메일 JSON에 cards가 있으면 거기 적힌 종목만 카드를 만든다(나머지는 이슈 표 한 줄로 충분, 본문 102KB 한도)
+        if plain.get("cards") and it["종목명"] not in plain["cards"]:
+            continue
         rl = [x.strip() for x in it.get("R", "").split("\n") if x.strip()]
         what, judge = rl[:-1], rl[-1:] if rl else []
         sl = []
