@@ -68,6 +68,15 @@ def main():
     perf.to_csv(C.TABLES / "forecast_performance.csv", index=False, encoding="utf-8-sig")
     dm = dm_table(preds, C.MODELS)
     dm.to_csv(C.TABLES / "dm_test.csv", index=False, encoding="utf-8-sig")
+    # 연도별 브라이어 점수: 성과가 특정 해에 몰렸는지 본다
+    yr = preds.assign(연도=preds["date"].dt.year)
+    by_year = yr.groupby("연도").apply(
+        lambda g: pd.Series({"주수": len(g), "하락비율": g["y"].mean(),
+                             **{m: np.mean((g[m] - g["y"]) ** 2) for m in C.MODELS}}),
+        include_groups=False).reset_index()
+    by_year[["주수"]] = by_year[["주수"]].astype(int)
+    by_year["연도"] = by_year["연도"].astype(str)
+    by_year.to_csv(C.TABLES / "brier_by_year.csv", index=False, encoding="utf-8-sig")
 
     fig, axes = plt.subplots(3, 2, figsize=(12, 8), sharex=True, sharey=True)
     for ax, m in zip(axes.ravel(), C.MODELS):
@@ -90,6 +99,10 @@ def main():
 
 - 브라이어 점수가 가장 작은 모형은 {best}({C.MODEL_NAMES[best]})다.
 - 참고로 시험 구간의 실제 하락 비율({preds['y'].mean():.4f})을 모든 주에 똑같이 예측하면 브라이어 점수는 {const['브라이어']:.4f}, 로그 손실은 {const['로그손실']:.4f}다. 이 값은 사후 정보를 쓴 것이라 모형이 아니며, 비교 기준으로만 쓴다.
+
+연도별 브라이어 점수다.
+
+{md_table(by_year)}
 
 수정 DM 검정(h=4, Newey-West 시차 3)의 결과다. 평균손실차이는 비교모형의 브라이어 손실에서 기준모형의 손실을 뺀 값이며, 음수이면 비교모형이 더 정확하다.
 

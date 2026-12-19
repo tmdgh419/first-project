@@ -1,0 +1,18 @@
+﻿모형,하이퍼파라미터,선택_횟수
+M3,{'C': 0.1},32
+M3,{'C': 0.3},30
+M3,{'C': 0.01},2
+M4,"{'max_depth': 2, 'max_features': 'sqrt', 'min_samples_leaf': 20}",26
+M4,"{'max_depth': 3, 'max_features': 'sqrt', 'min_samples_leaf': 20}",17
+M4,"{'max_depth': 5, 'max_features': 'sqrt', 'min_samples_leaf': 20}",12
+M4,"{'max_depth': 5, 'max_features': 'sqrt', 'min_samples_leaf': 10}",3
+M4,"{'max_depth': 3, 'max_features': 0.5, 'min_samples_leaf': 5}",2
+M4,"{'max_depth': 3, 'max_features': 'sqrt', 'min_samples_leaf': 10}",1
+M4,"{'max_depth': 5, 'max_features': 'sqrt', 'min_samples_leaf': 5}",1
+M4,"{'max_depth': 2, 'max_features': 0.5, 'min_samples_leaf': 20}",1
+M4,"{'max_depth': 3, 'max_features': 'sqrt', 'min_samples_leaf': 5}",1
+M5,"{'learning_rate': 0.01, 'max_depth': 1, 'n_estimators': 100}",32
+M5,"{'learning_rate': 0.01, 'max_depth': 2, 'n_estimators': 100}",13
+M5,"{'learning_rate': 0.01, 'max_depth': 3, 'n_estimators': 100}",13
+M5,"{'learning_rate': 0.01, 'max_depth': 1, 'n_estimators': 300}",3
+M5,"{'learning_rate': 0.05, 'max_depth': 1, 'n_estimators': 100}",3

@@ -75,6 +75,25 @@ def main():
     tab, paths = strategy_table(d, ret, cash, models, thr)
     tab.to_csv(C.TABLES / "cash_rule_performance.csv", index=False, encoding="utf-8-sig")
     sig = {m: int((d[m] > thr).sum()) for m in models}
+    # 신호가 켜진 기간(연속 구간)과 그 기간의 성과
+    spans = []
+    for m in models:
+        on = (d[m] > thr).values
+        i = 0
+        while i < len(on):
+            if on[i]:
+                j = i
+                while j + 1 < len(on) and on[j + 1]:
+                    j += 1
+                seg = slice(i, j + 1)
+                spans.append(dict(모형=m, 시작=d["date"].iloc[i].date(), 끝=d["date"].iloc[j].date(), 주수=j - i + 1,
+                                  최대확률=d[m].iloc[seg].max(), 기간_코스닥수익률=np.prod(1 + ret[seg]) - 1,
+                                  기간_하락국면비율=d["y"].iloc[seg].mean()))
+                i = j + 1
+            else:
+                i += 1
+    spans = pd.DataFrame(spans)
+    spans.to_csv(C.TABLES / "cash_rule_signal_spans.csv", index=False, encoding="utf-8-sig")
 
     fig, ax = plt.subplots(figsize=(10, 4))
     for k, r in paths.items():
@@ -95,6 +114,10 @@ def main():
 - 거래비용은 편도 {C.TRANSACTION_COST:.2%}, 현금 수익률은 CD 91일물 금리다. 마지막 행의 고정 비중 전략은 명세의 비교 대상이 아니며, 성과가 신호 덕분인지 평균 주식비중이 낮아진 덕분인지 가르기 위한 참고 기준이다.
 
 {md_table(tab)}
+
+신호가 켜진 기간이다. 기간 코스닥수익률은 신호가 켜진 주들의 다음 주 수익률을 이어 붙인 값이다.
+
+{md_table(spans) if len(spans) else '없음'}
 
 그림: `fig6_cash_rule_wealth.png`
 """

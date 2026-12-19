@@ -45,6 +45,9 @@ def main():
     Xl = X.rename(columns=LABELS)
     shap.summary_plot(sv, Xl, show=False, max_display=10)
     fig = plt.gcf()
+    fig.axes[0].set_xlabel(f"SHAP 값(하락 확률 예측에 대한 영향, {unit})")
+    if len(fig.axes) > 1:
+        fig.axes[1].set_ylabel("변수 값(파랑: 낮음, 빨강: 높음)")
     fig.suptitle(f"SHAP 요약 그림: {best} {C.MODEL_NAMES[best]}(단위: {unit})", fontsize=11)
     fig.tight_layout()
     fig.savefig(C.FIGURES / "fig4_shap_summary.png", dpi=200)

@@ -42,7 +42,7 @@ def main():
     ax.plot(df["date"], df["close"], color="black", lw=1)
     shade(ax, df["date"], df["y"])
     ax.axvline(pd.Timestamp(C.TEST_START), color="tab:blue", ls="--", lw=1)
-    ax.set_title("코스닥 지수와 향후 20거래일 내 −5% 이상 하락 국면(음영)")
+    ax.set_title("코스닥 지수와 향후 20거래일 내 5% 이상 하락 국면(음영)")
     ax.set_ylabel("코스닥 지수")
     ax.text(pd.Timestamp(C.TEST_START), ax.get_ylim()[1] * 0.97, " 시험 구간 시작", color="tab:blue", va="top")
     fig.tight_layout()

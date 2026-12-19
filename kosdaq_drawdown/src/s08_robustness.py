@@ -53,6 +53,22 @@ def main():
 {md_table(dm_ens)}
 """)
 
+    # 추가 점검: 2026년을 뺀 시험 구간(2022~2025년). 성과가 한 해에 몰렸는지 본다(명세 밖 추가 항목).
+    sub = main_p[main_p["date"] < "2026-01-01"].reset_index(drop=True)
+    t_sub = evaluate(sub, models)
+    t_sub.to_csv(C.TABLES / "robust_excl2026.csv", index=False, encoding="utf-8-sig")
+    d_sub = dm_table(sub, models)
+    d_sub.to_csv(C.TABLES / "robust_excl2026_dm.csv", index=False, encoding="utf-8-sig")
+    parts.append(f"""
+### 8.1-추가 2026년을 뺀 시험 구간(2022~2025년, {len(sub)}주)
+
+명세에 없는 추가 점검이다. 연도별 브라이어 점수에서 2026년의 차이가 커서, 그해를 빼고 다시 평가했다. 이 구간의 실제 하락 비율은 {sub['y'].mean():.4f}다.
+
+{md_table(t_sub[['모형', 'AUC', '브라이어', '로그손실', '정확도']])}
+
+{md_table(d_sub)}
+""")
+
     # 3. 격자 전체 분포
     g = pd.read_csv(C.PREDICTIONS / "main_grid_predictions.csv")
     rows = []
