@@ -10,7 +10,7 @@
 - 원자료 수집(한 번만): `python src/s01_collect.py <작업명>` — `run_all.py`에 넣지 않는다.
 - 분석 전체 재현: `python run_all.py` — 예측 결과를 지우고 02~08단계를 차례로 실행한다. 4코어에서 약 2시간 30분 걸린다.
 - 나눠 실행: `python run_all.py --until s07_cash_rule`(02~07단계, 약 30분), `python run_all.py --from s08_robustness`(08단계, 약 1시간 50분). 02단계부터 시작할 때만 이전 예측을 지운다. 시드가 고정되어 있어 나눠 실행해도 결과가 같다.
-- 보고서 생성: `python report/collect.py` → `node report/build_report.js`
+- 보고서 생성: `python report/collect.py` → `python report/make_design_figure.py` → `node report/build_report.js`(전체판) / `node report/build_report_short.js`(축약판과 별도 부록)
 
 ## 2. 폴더와 파일
 
@@ -28,7 +28,10 @@
 | `src/s07_cash_rule.py` | 현금비중 규칙 성과 검증. |
 | `src/s08_robustness.py` | 부록 강건성 점검 다섯 가지. |
 | `report/collect.py` | `outputs/` 표에서 보고서용 숫자를 읽어 `report_data.json`으로 모은다. |
-| `report/build_report.js` | `report_data.json`과 그림으로 Word 보고서를 만든다(docx 라이브러리). 보고서의 숫자는 모두 이 JSON에서 온다. |
+| `report/lib.js` | 보고서 빌더 공통 도구: 서식, 표·그림 함수, 조사 보정, 강건성 요약·부록 문단, 문서 생성(`makeDoc`). |
+| `report/build_report.js` | `report_data.json`과 그림으로 Word 보고서 전체판을 만든다(docx 라이브러리). 보고서의 숫자는 모두 이 JSON에서 온다. |
+| `report/build_report_short.js` | 같은 자료로 축약판 보고서(10쪽 이내)와 별도 부록 파일을 만든다. 글자 크기·여백은 전체판과 같다. |
+| `report/make_design_figure.py` | 연구 설계 도면(`report/figures/research_design*.png`)을 그린다. 도면 속 숫자도 `report_data.json`에서 읽는다. |
 | `data/raw/` | 원자료와 `SOURCES.md`(출처, 받은 날짜, ECOS 코드, 명세와 다른 점). |
 | `data/processed/` | `weekly_dataset.csv`(분석용 주별 표본), `daily_dataset.csv`. |
 | `outputs/` | `tables/`(CSV 표), `figures/`(PNG), `predictions/`(예측 확률), `results_summary.md`, `environment.txt`. |

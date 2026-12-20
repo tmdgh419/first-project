@@ -195,6 +195,8 @@ out["cs_train_q"] = [[f(r["평균"], 2), pct(r["하락비율"], 1), int(r["주"]
 # 그림 크기(가로·세로 픽셀)
 from PIL import Image  # noqa: E402
 out["fig"] = {p.stem: list(Image.open(p).size) for p in sorted(C.FIGURES.glob("*.png"))}
+for p in sorted((Path(__file__).parent / "figures").glob("*.png")):   # 연구 설계도
+    out["fig"][p.stem] = list(Image.open(p).size)
 
 (Path(__file__).parent / "report_data.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 print("report_data.json 저장")

@@ -2829,6 +2829,14 @@
   "fig6_cash_rule_wealth": [
    2000,
    800
+  ],
+  "research_design": [
+   3180,
+   1823
+  ],
+  "research_design_full": [
+   3180,
+   2214
   ]
  }
 }
