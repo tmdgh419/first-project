@@ -285,6 +285,19 @@ def build(d, page, xlsx, attached=False):
         irows += "<tr>" + td(f"<b>{e(x.get('항목', ''))}</b>", "center", nowrap=False) + td(e(x.get("확인", "")), nowrap=False) + "</tr>\n"
     int_html = (h2("관심 종목 메모 점검") + table(irows)) if plain.get("interest") else ""
 
+    # 테마 점검(사용자가 준 리서치 등): email.json themes[{제목, 요약[], 표[{종목, 종가, 등락률, 1개월, 비고}]}]
+    th_html = ""
+    for t in plain.get("themes") or []:
+        trows = th(["종목", "오늘 종가", "등락률", "1개월 수익률", "비고"], ["center", "right", "right", "right", "left"])
+        for x in t.get("표") or []:
+            r, m = x.get("등락률"), x.get("1개월")
+            trows += ("<tr>" + td(f"<b>{e(x.get('종목', ''))}</b>", "center")
+                      + td(won(x["종가"]) if x.get("종가") is not None else "−", "right")
+                      + td(pct(r) if r is not None else "−", "right", col(r) if r is not None else None)
+                      + td(pct(m, 1) if m is not None else "−", "right", col(m) if m is not None else None)
+                      + td(e(x.get("비고", "")), nowrap=False) + "</tr>\n")
+        th_html += h2(t.get("제목", "테마 점검")) + bullets(t.get("요약") or []) + (table(trows) if t.get("표") else "")
+
     # House View: 모닝브리핑·투자운용본부 회의 자료를 근거로 쓴 결론 및 제언 (메일 맨 끝)
     hv = plain.get("house_view") or {}
     hv_html = ""
@@ -318,6 +331,7 @@ def build(d, page, xlsx, attached=False):
 {(h2('시장') + bullets(market)) if market else ''}
 {lock_html}
 {int_html}
+{th_html}
 {h2('다가오는 시장 일정')}{table(srow)}
 {hv_html}
 <div style="margin-top:18px;font-size:13px">{links}</div>
