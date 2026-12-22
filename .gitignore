@@ -3,3 +3,6 @@ dart/*.csv
 dart/switch.sh
 dart/dart_fin_done.txt
 dart/rerun.log
+
+# 투자심의 안건(민감 정보)
+ic/cases/
