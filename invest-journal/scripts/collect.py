@@ -87,6 +87,16 @@ def load_holdings():
                 h["명세부주식수"] = round(mc / a[23])
     for h in hold.values():
         h["평단"] = round(h["취득액"] / h["수량"]) if h["수량"] else None
+    # 전량 매도 통보(입력/매도완료.json [{종목명, 코드, 매도일 YYYYMMDD}]): 명세부 날짜가 매도일 이하면 뺀다.
+    sold_p = os.path.join(ROOT, "입력", "매도완료.json")
+    if os.path.exists(sold_p):
+        m = re.search(r"(\d{6})", os.path.basename(path))
+        fdate = "20" + m.group(1) if m else "00000000"
+        for s in json.load(open(sold_p, encoding="utf-8")):
+            if fdate <= str(s["매도일"]):
+                for k in [k for k, h in hold.items() if h["코드"] == s.get("코드") or h["종목명"] == s.get("종목명")]:
+                    print(f"전량 매도 제외: {hold[k]['종목명']}({s['매도일']})")
+                    del hold[k]
     print(f"통합명세부: {os.path.basename(path)} / 국내주식 {len(hold)}종목")
     return os.path.basename(path), list(hold.values())
 
