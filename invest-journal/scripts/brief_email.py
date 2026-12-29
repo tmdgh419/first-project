@@ -315,6 +315,15 @@ def build(d, page, xlsx, attached=False):
                    + block("시장 상황", hv.get("시장", [])) + block("우리의 전략", hv.get("전략", []))
                    + block("우리의 행동", hv.get("행동", hv.get("결론", [])), bold=True) + "</table>"
                    + (f'<p style="margin:4px 0 0;font-size:11px;color:{MUTE};{FONT}">근거: {e(src)}</p>' if src else ""))
+    # 마무리 명언: email.json quote{말, 출처} (입력/멍거명언.md에서 매일 다른 문장을 고른다)
+    q = plain.get("quote") or {}
+    q_html = ""
+    if q.get("말"):
+        q_html = (f'<table cellpadding="0" cellspacing="0" width="100%" style="margin-top:18px;border-collapse:collapse">'
+                  f'<tr><td style="border-left:3px solid #9ca3af;padding:8px 14px;background:#f9fafb;{FONT}">'
+                  f'<div style="font-size:14px;line-height:23px;color:#111827">“{e(q["말"])}”</div>'
+                  f'<div style="margin-top:4px;font-size:12px;color:{MUTE}">— 찰리 멍거{(" · " + e(q["출처"])) if q.get("출처") else ""}</div>'
+                  f'</td></tr></table>')
     GLOSS_SRC = re.sub(r"<[^>]+>", "", cards + rows + arow + srow + lrows + " ".join(summary + market))
     body = f"""<!DOCTYPE html><html><body style="margin:0;padding:0;background:#ffffff">
 <table cellpadding="0" cellspacing="0" width="100%" style="max-width:860px;{FONT}color:#111827"><tr><td style="padding:16px">
@@ -334,6 +343,7 @@ def build(d, page, xlsx, attached=False):
 {th_html}
 {h2('다가오는 시장 일정')}{table(srow)}
 {hv_html}
+{q_html}
 <div style="margin-top:18px;font-size:13px">{links}</div>
 <div style="margin-top:12px;font-size:11px;color:{MUTE}">종가는 한국거래소 정규장 마감 가격이다(키움증권 일봉으로 검증). 펀드 손익은 보유 수량 × (오늘 종가 − 전일 종가)로 계산한다. 매매 판단은 검토 의견이며 실제 주문이 아니다.</div>
 </td></tr></table></body></html>"""
@@ -342,6 +352,8 @@ def build(d, page, xlsx, attached=False):
     txt += [f"{i['종목명']} {i['종가']:,.0f} {pct(i['등락률'])} 손익 {man(i['일손익_만원'])} | {i.get('원인','')}"
             for i in issues]
     txt += ["", "[대응]"] + [f"{a['구분']} {a['종목']}: {a['내용']}" for a in actions]
+    if q.get("말"):
+        txt += ["", f"“{q['말']}” — 찰리 멍거"]
     txt += ["", page or "", xlsx or ""]
     return subject, body, "\n".join(txt)
 
